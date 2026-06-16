@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mes projets &#8212; Gabriel ROULON</title>
+  <meta name="description" content="Bibliothèque de projets de Gabriel ROULON : gouvernance IA, agents, infrastructure, finance et investissement.">
+  <meta name="author" content="Gabriel ROULON">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="stylesheet" href="common.css">
+  <style>
+    :root {
+      --bg:             #0f172a;
+      --bg-secondary:   #1e293b;
+      --bg-card:        #263347;
+      --border:         #334155;
+      --text:           #f1f5f9;
+      --text-secondary: #94a3b8;
+      --blue:           #38bdf8;
+      --blue-dim:       rgba(56, 189, 248, 0.08);
+    }
+    header { background: rgba(15, 23, 42, 0.97); }
+    .header-left .breadcrumb { padding: 0; margin: 0; border-bottom: none; font-size: 0.78em; }
+
+    main { max-width: none; padding-bottom: calc(var(--header-h) + 12px); }
+
+    /* Legende */
+    .proj-legend {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 14px;
+      font-size: 0.72em;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+    .proj-legend-item { display: flex; align-items: center; gap: 6px; }
+    .proj-legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .proj-legend-dot.finalized   { background: #22c55e; }
+    .proj-legend-dot.review      { background: #f59e0b; }
+    .proj-legend-dot.in-progress { background: #64748b; }
+    .proj-legend-dot.demo        { background: var(--blue); }
+    .proj-legend-dot.coming      { background: #334155; border: 1px solid #475569; }
+
+    /* Layout colonnes */
+    .proj-cols { display: flex; flex-direction: row; gap: 12px; align-items: stretch; position: relative; }
+    .proj-col { flex: 0.95; min-width: 220px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; transition: opacity 0.4s, border-color 0.4s; }
+    #col-2 { flex: 1.1; }
+    .proj-col-label {
+      padding: 9px 18px;
+      font-size: 0.68em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      transition: color 0.3s;
+    }
+
+    /* Lignes projets */
+    .proj-row { display: flex; align-items: stretch; border-bottom: 1px solid var(--border); flex: 1; }
+    .proj-row:last-child { border-bottom: none; }
+    .proj-row.proj-disabled { opacity: 0.5; }
+
+    .proj-row-main {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 18px;
+      min-width: 0;
+    }
+    .proj-row-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 4px;
+      background: var(--border);
+    }
+    .proj-row-dot.finalized   { background: #22c55e; }
+    .proj-row-dot.review      { background: #f59e0b; }
+    .proj-row-dot.in-progress { background: #64748b; }
+    .proj-row-dot.demo        { background: var(--blue); }
+    .proj-row-dot.coming      { background: #334155; border: 1px solid #475569; }
+
+    .proj-row-info { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .proj-row-title-line { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+    .proj-row-title { font-size: 0.93em; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .proj-row-desc { font-size: 0.74em; color: var(--text-secondary); line-height: 1.5; text-align: justify; }
+
+    /* Badge statut */
+    .proj-badge {
+      font-size: 0.65em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-radius: 3px;
+      padding: 2px 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .proj-badge.finalized  { color: #1a7a3a; background: rgba(26,122,58,0.08); border: 1px solid rgba(26,122,58,0.25); }
+    .proj-badge.review     { color: #f59e0b; background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.25); }
+    .proj-badge.in-progress{ color: #64748b; background: rgba(100,116,139,0.08); border: 1px solid rgba(100,116,139,0.25); }
+    .proj-badge.demo       { color: var(--blue); background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.25); }
+    .proj-badge.coming     { color: #94a3b8; background: rgba(148,163,184,0.06); border: 1px solid rgba(148,163,184,0.18); }
+
+    /* Temps de lecture */
+    .proj-row-time { font-size: 0.72em; color: var(--text-secondary); white-space: nowrap; flex-shrink: 0; align-self: flex-start; margin-top: 3px; }
+
+    /* Résumé IA colonne */
+    .proj-row-summary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 108px;
+      flex-shrink: 0;
+      font-size: 0.72em;
+      color: var(--blue);
+      text-decoration: none;
+      border-left: 1px solid var(--border);
+      white-space: nowrap;
+      text-align: center;
+      padding: 0 8px;
+      transition: background 0.18s, color 0.18s;
+    }
+    .proj-row-summary:hover { background: var(--blue-dim); color: var(--text); }
+
+    /* Temps total */
+    .proj-total-time { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; margin-left: auto; }
+    .proj-total-time-label { font-size: 0.62em; color: var(--text-secondary); white-space: nowrap; }
+    .proj-total-time-value { font-size: 0.95em; font-weight: 600; color: var(--text); white-space: nowrap; }
+
+    /* Lien Acceder */
+    .proj-row-link,
+    .proj-row-link-disabled {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 90px;
+      flex-shrink: 0;
+      font-size: 0.78em;
+      border-left: 1px solid var(--border);
+      white-space: nowrap;
+      text-align: center;
+    }
+    .proj-row-link {
+      color: var(--blue);
+      text-decoration: none;
+      transition: background 0.18s, color 0.18s;
+    }
+    .proj-row-link:hover { background: var(--blue-dim); color: var(--text); }
+    .proj-row-link-disabled {
+      color: var(--text-secondary);
+      cursor: not-allowed;
+    }
+    .proj-row-link-confidential {
+      color: #ef4444;
+      cursor: not-allowed;
+      letter-spacing: 0.02em;
+    }
+
+    /* ---- Guide IA ---- */
+
+    /* Bouton header */
+    .btn-guide {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78em;
+      font-weight: 600;
+      color: var(--blue);
+      background: rgba(56,189,248,0.07);
+      border: 1px solid rgba(56,189,248,0.3);
+      border-radius: 5px;
+      padding: 5px 13px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+      white-space: nowrap;
+    }
+    .btn-guide:hover { background: rgba(56,189,248,0.14); color: var(--text); }
+    .btn-guide.active { background: rgba(56,189,248,0.18); border-color: var(--blue); }
+    .btn-guide { animation: guide-glow 2.8s ease-in-out infinite; }
+    .btn-guide.active { animation: none; }
+    @keyframes guide-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(56,189,248,0); border-color: rgba(56,189,248,0.3); }
+      50%  { box-shadow: 0 0 10px 3px rgba(56,189,248,0.22); border-color: rgba(56,189,248,0.75); }
+    }
+    .btn-guide-icon {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+      flex-shrink: 0;
+      box-shadow: 0 0 0 0 rgba(56,189,248,0.5);
+      animation: halo-pulse 2.8s ease-out infinite;
+    }
+    .btn-guide.active .btn-guide-icon {
+      animation: halo-pulse 1.6s ease-out infinite;
+    }
+    @keyframes halo-pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(56,189,248,0.55); }
+      70%  { box-shadow: 0 0 0 7px rgba(56,189,248,0); }
+      100% { box-shadow: 0 0 0 0 rgba(56,189,248,0); }
+    }
+
+    /* Attenuation des colonnes non actives */
+    .proj-cols.guide-active .proj-col { opacity: 0.25; pointer-events: none; }
+    .proj-cols.guide-active .proj-col.guide-focus {
+      opacity: 1;
+      pointer-events: auto;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(56,189,248,0.18);
+    }
+    .proj-cols.guide-active .proj-col.guide-focus .proj-col-label { color: var(--blue); }
+
+    /* Bulle */
+    .guide-bubble {
+      position: absolute;
+      top: 0;
+      width: 240px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--blue);
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.45), 0 0 0 1px rgba(56,189,248,0.1);
+      z-index: 100;
+      display: none;
+    }
+    .guide-bubble.visible {
+      display: block;
+      animation: bubble-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .guide-bubble.closing {
+      animation: bubble-out 0.2s ease-in forwards;
+    }
+    @keyframes bubble-in {
+      from { opacity: 0; transform: translateY(-10px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes bubble-out {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to   { opacity: 0; transform: translateY(-6px) scale(0.96); }
+    }
+
+    /* Fleche decorative de la bulle vers la colonne */
+    .guide-bubble::before {
+      content: '';
+      position: absolute;
+      top: 18px;
+      width: 9px; height: 9px;
+      background: var(--bg-secondary);
+      border-left: 1px solid var(--blue);
+      border-bottom: 1px solid var(--blue);
+    }
+    .guide-bubble.arrow-left::before {
+      left: -5px;
+      transform: rotate(45deg);
+    }
+    .guide-bubble.arrow-right::before {
+      right: -5px;
+      transform: rotate(-135deg);
+    }
+    .guide-bubble.arrow-top::before {
+      top: -5px;
+      left: 50%;
+      transform: translateX(-50%) rotate(135deg);
+    }
+    .guide-bubble.arrow-bottom::before {
+      top: auto;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-45deg);
+    }
+
+    .guide-bubble-step {
+      font-size: 0.65em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--blue);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .guide-bubble-text {
+      font-size: 0.82em;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 14px;
+      text-align: justify;
+    }
+    .guide-bubble-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .guide-bubble-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .guide-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: background 0.25s, transform 0.25s;
+    }
+    .guide-dot.active { background: var(--blue); transform: scale(1.3); }
+    .btn-guide-next {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78em;
+      font-weight: 700;
+      color: var(--bg);
+      background: var(--blue);
+      border: none;
+      border-radius: 4px;
+      padding: 5px 12px;
+      cursor: pointer;
+      transition: opacity 0.18s, transform 0.15s;
+    }
+    .btn-guide-next:hover { opacity: 0.85; transform: translateX(2px); }
+    .btn-guide-close {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78em;
+      color: var(--text-secondary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: color 0.18s;
+    }
+    .btn-guide-close:hover { color: var(--text); }
+
+    /* Bloc guidance */
+    .proj-guidance {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-bottom: 16px;
+      border: 1px solid rgba(56,189,248,0.22);
+      border-radius: 8px;
+      background: rgba(56,189,248,0.04);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      overflow: hidden;
+    }
+    .proj-guidance.visible { opacity: 1; transform: translateY(0); }
+    .proj-guidance-top {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+    }
+    .proj-guidance-intro-wrap {
+      display: none;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      animation: fadeIn 0.3s ease forwards;
+    }
+    .proj-guidance-intro-wrap.visible { display: flex; }
+    .proj-guidance-intro-text {
+      font-size: 0.83em;
+      color: var(--text-secondary);
+    }
+
+    /* Highlight résumés IA */
+    @keyframes summary-highlight {
+      0%   { background: var(--blue-dim); border-color: rgba(56,189,248,0.4); }
+      50%  { background: rgba(56,189,248,0.2); border-color: var(--blue); box-shadow: 0 0 0 2px rgba(56,189,248,0.18); color: var(--text); }
+      100% { background: var(--blue-dim); border-color: rgba(56,189,248,0.4); }
+    }
+    .proj-row-summary.highlighted { animation: summary-highlight 0.8s ease-in-out 3; }
+
+    /* Bandeau Récapitulatif */
+    .proj-recap-banner {
+      margin-top: 18px;
+      border: 1px dashed rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.04);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .proj-recap-info { flex: 1; min-width: 220px; }
+    .proj-recap-title {
+      font-size: 0.78em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .proj-recap-note {
+      font-size: 0.74em;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .proj-recap-time {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.72em;
+      font-weight: 600;
+      color: var(--blue);
+      letter-spacing: 0.04em;
+    }
+    .proj-recap-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 18px;
+      font-size: 0.8em;
+      font-weight: 600;
+      color: var(--blue);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      border-radius: 5px;
+      text-decoration: none;
+      transition: background 0.18s, color 0.18s;
+      white-space: nowrap;
+    }
+    .proj-recap-link:hover { background: rgba(56, 189, 248, 0.12); color: var(--text); }
+    .proj-recap-banner { transition: border-color 0.4s, box-shadow 0.4s; }
+    .proj-recap-banner.guide-focus {
+      border-color: var(--blue);
+      border-style: solid;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+    }
+    .proj-recap-banner.guide-focus .proj-recap-title { color: var(--text); }
+
+    /* Bandeau Gouvernance IA */
+    .proj-ia-banner {
+      margin-top: 18px;
+      border: 1px dashed rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.04);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      transition: border-color 0.4s, box-shadow 0.4s;
+    }
+    .proj-ia-info { flex: 1; min-width: 260px; }
+    .proj-ia-title {
+      font-size: 0.78em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .proj-ia-note {
+      font-size: 0.74em;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      display: block;
+    }
+    .proj-ia-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .proj-ia-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 16px;
+      font-size: 0.8em;
+      font-weight: 600;
+      color: var(--blue);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      border-radius: 5px;
+      text-decoration: none;
+      transition: background 0.18s, color 0.18s;
+      white-space: nowrap;
+      min-width: 220px;
+    }
+    .proj-ia-link:hover { background: rgba(56, 189, 248, 0.12); color: var(--text); }
+    .proj-ia-time {
+      font-size: 0.88em;
+      font-weight: 500;
+      opacity: 0.75;
+    }
+    .proj-ia-banner.guide-focus {
+      border-color: var(--blue);
+      border-style: solid;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+    }
+    .proj-ia-banner.guide-focus .proj-ia-title { color: var(--text); }
+
+    @media (max-width: 860px) {
+      .proj-cols { flex-direction: column; }
+      .proj-col { flex: none; }
+      .guide-bubble { position: static; width: auto; margin-top: 10px; }
+      .guide-bubble::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <header role="banner">
+    <div class="header-left">
+      <nav class="breadcrumb" id="site-breadcrumb" aria-label="Fil d'Ariane">
+        <a href="index.html">Présentation</a>
+        <span class="breadcrumb-sep" aria-hidden="true">&#8250;</span>
+        <a href="vue_rh.html">Présentation rapide</a>
+        <span class="breadcrumb-sep" aria-hidden="true">&#8250;</span>
+        <span class="breadcrumb-current" aria-current="page">Mes projets</span>
+      </nav>
+    </div>
+    <div class="header-center">Mes projets</div>
+    <div class="header-right"></div>
+  </header>
+
+  <main id="main-content" role="main">
+    <h1 class="sr-only">Mes projets, Gabriel ROULON</h1>
+
+    <div class="proj-legend" aria-label="Légende des statuts">
+      <span class="proj-legend-item"><span class="proj-legend-dot finalized"></span>Finalisé</span>
+      <span class="proj-legend-item"><span class="proj-legend-dot demo"></span>Interactif</span>
+      <span class="proj-legend-item"><span class="proj-legend-dot in-progress"></span>En cours</span>
+    </div>
+
+    <!-- Guidance : bouton Guide IA + métrique temps -->
+    <div class="proj-guidance" id="proj-guidance">
+      <div class="proj-guidance-top">
+        <button class="btn-guide" id="btn-guide" aria-label="Lancer le guide IA">
+          <span class="btn-guide-icon"></span> Guide IA
+        </button>
+        <div class="proj-guidance-intro-wrap" id="proj-guidance-intro-wrap">
+          <span class="proj-guidance-intro-text" id="proj-guidance-intro-text"></span>
+          <button class="btn-guide-next" id="btn-guide-next-intro" style="display:none">Suivant</button>
+        </div>
+        <div class="proj-total-time" id="proj-total-time" aria-label="Temps de lecture pour l'intégralité des ressources&nbsp;: 1 heure 49 minutes">
+          <span class="proj-total-time-label">Temps de lecture · intégralité des ressources</span>
+          <span class="proj-total-time-value">1h 49 min</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-cols" id="proj-cols" role="list" aria-label="Bibliothèque de projets">
+
+      <!-- Gouvernance & Agents IA -->
+      <div class="proj-col" id="col-0" role="listitem">
+        <div class="proj-col-label">Gouvernance &amp; Agents IA</div>
+
+        <div class="proj-row">
+          <div class="proj-row-main">
+            <span class="proj-row-dot finalized" aria-hidden="true"></span>
+            <div class="proj-row-info">
+              <div class="proj-row-title-line">
+                <span class="proj-row-title">Init_Sequence</span>
+                <span class="proj-badge finalized">Finalisé</span>
+              </div>
+              <span class="proj-row-desc">Prompting structuré en machine à états finis, gouvernance IA. 3 607 lignes, 7 états, 11 fichiers fondateurs.</span>
+            </div>
+            <span class="proj-row-time">8 min</span>
+          </div>
+          <a href="init_sequence.html?summary=1" class="proj-row-summary" aria-label="Résumé IA de Init_Sequence, 1 minute">Résumé IA · 1 min</a>
+          <a href="init_sequence.html" class="proj-row-link" aria-label="Accéder à Init_Sequence">Accéder</a>
+        </div>
+
+        <div class="proj-row">
+          <div class="proj-row-main">
+            <span class="proj-row-dot in-progress" aria-hidden="true"></span>
+            <div class="proj-row-info">
+              <div class="proj-row-title-line">
+                <span class="proj-row-title">Adaptive Agent Playground</span>
+                <span class="proj-badge in-progress">En cours</span>
+              </div>
+              <span class="proj-row-desc">Playground d'agents adaptatifs structuré en six niveaux d'architecture (Options A à F). Cinq scénarios métier, posture nocode full IA.</span>
+            </div>
+            <span class="proj-row-time">4 min</span>
+          </div>
+          <a href="projet_five_game.html" class="proj-row-link" aria-label="Accéder à Adaptive Agent Playground">Accéder</a>
+        </div>
+
+        <div class="proj-row">
+          <div class="proj-row-main">
+            <span class="proj-row-dot in-progress" aria-hidden="true"></span>
+            <div class="proj-row-info">
+              <div class="proj-row-title-line">
+                <span class="proj-row-title">POC_Suite_Tools</span>
+                <span class="proj-badge in-progress">En cours</span>
+              </div>
+              <span class="proj-row-desc">Pipeline d'extraction documentaire neurosymbolique à consensus de 3 LLM locaux (Ollama). Contrats et factures, garantie architecturale anti-hallucination, exécution sans GPU ni cloud.</span>
+            </div>
+            <span class="proj-row-time">5 min</span>
+          </div>
+          <a href="poc_suite_tools.html" class="proj-row-link" aria-label="Accéder à POC_Suite_Tools">Accéder</a>
+        </div>
+
+      </div>
+
+      <!-- Système & Infrastructure -->
+      <div class="proj-col" id="col-1" role="listitem">
+        <div class="proj-col-label">Système &amp; Infrastructure</div>
+
+        <div class="proj-row">
+          <div class="proj-row-main">
+            <span class="proj-row-dot in-progress" aria-hidden="true"></span>
+            <div class="proj-row-info">
+              <div class="proj-row-title-line">
+                <span class="proj-row-title">IT Dashboard</span>
+                <span class="proj-badge in-progress">En cours</span>
+              </div>
+              <span class="proj-row-desc">Tableau de bord IT&nbsp;: supervision multi-pôles, 10 scripts Python de collecte, alertes centralisées.</span>
+            </div>
+            <span class="proj-row-time">3 min</span>
+          </div>
+          <a href="it_dashboard.html?summary=1" class="proj-row-summary" aria-label="Résumé IA de IT Dashboard, 1 minute">Résumé IA · 1 min</a>
+          <a href="it_dashboard.html" class="proj-row-link" aria-label="Accéder à IT Dashboard">Accéder</a>
+        </div>
+
+        <div class="proj-row">
+          <div class="proj-row-main">
+            <span class="proj-row-dot in-progress" aria-hidden="true"></span>
+            <div class="proj-row-info">
+              <div class="proj-row-title-line">
+                <span class="proj-row-title">Maintenance Agent</span>
+                <span class="proj-badge in-progress">En cours</span>
+              </div>
+              <span class="proj-row-desc">Suite modulaire PowerShell et React pour la maintenance et les diagnostics Windows. Architecture RBAC.</span>
+            </div>
+            <span class="proj-row-time">3 min</span>
+          </div>
+          <a href="realisations_maintenance_agent.html?summary=1" class="proj-row-summary" aria-label="Résumé IA de Maintenance Agent, 30 secondes">Résumé IA · 30 sec</a>
+          <a href="realisations_maintenance_agent.html" class="proj-row-link" aria-label="Accéder à Maintenance Agent">Accéder</a>
+        </div>
+
+        <div class="proj-row">
+          <div class="proj-row-main">
+            <span class="proj-row-dot in-progress" aria-hidden="true"></span>
+            <div class="proj-row-info">
+              <div class="proj-row-title-line">
+                <span class="proj-row-title">Mon Laboratoire</span>
+                <span class="proj-badge in-progress">En cours</span>
+              </div>
+              <span class="proj-row-desc">Infrastructure virtuelle&nbsp;: Hyper-V, Proxmox, 11 labs, collection ISO, scripts d'automatisation PowerShell.</span>
+            </div>
+            <span class="proj-row-time">3 min</span>
+          </div>
+          <a href="mon_laboratoire.html?summary=1" class="proj-row-summary" aria-label="Résumé IA de Mon Laboratoire, 30 secondes">Résumé IA · 30 sec</a>
+          <a href="mon_laboratoire.html" class="proj-row-link" aria-label="Accéder à Mon Laboratoire">Accéder</a>
+        </div>
+
+      </div>
+
+      <!-- Finance & Investissement -->
+      <div class="proj-col" id="col-2" role="listitem">
+        <div class="proj-col-label">Finance &amp; Investissement</div>
+
+        <div class="proj-row">
+          <div class="proj-row-main">
+            <span class="proj-row-dot finalized" aria-hidden="true"></span>
+            <div class="proj-row-info">
+              <div class="proj-row-title-line">
+                <span class="proj-row-title">Documentation financière</span>
+                <span class="proj-badge finalized">Finalisé</span>
+              </div>
+              <span class="proj-row-desc">Présentation synthétique PEA v2.0&nbsp;: 11 chapitres, 4 ETF, 3 profils, simulations 5 à 15 ans.</span>
+            </div>
+            <span class="proj-row-time">4 min</span>
+          </div>
+          <a href="realisations_doc_financiere.html?summary=1" class="proj-row-summary" aria-label="Résumé IA de la documentation financière, 30 secondes">Résumé IA · 30 sec</a>
+          <a href="realisations_doc_financiere.html" class="proj-row-link" aria-label="Accéder à la documentation financière">Accéder</a>
+        </div>
+
+        <div class="proj-row">
+          <div class="proj-row-main">
+            <span class="proj-row-dot finalized" aria-hidden="true"></span>
+            <div class="proj-row-info">
+              <div class="proj-row-title-line">
+                <span class="proj-row-title">Étude PEA v2.0</span>
+                <span class="proj-badge finalized">Finalisé</span>
+              </div>
+              <span class="proj-row-desc">Référentiel complet&nbsp;: cadre réglementaire, fiscalité, sélection ETF avec ISIN, 3 profils, stress tests PRIIPS.</span>
+            </div>
+            <span class="proj-row-time">55 min</span>
+          </div>
+          <a href="PEA_V2_PRO.html?summary=1" class="proj-row-summary" aria-label="Résumé IA de l'étude PEA v2.0, 1 minute">Résumé IA · 1 min</a>
+          <a href="PEA_V2_PRO.html" class="proj-row-link" aria-label="Accéder à l'étude PEA v2.0">Accéder</a>
+        </div>
+
+        <div class="proj-row">
+          <div class="proj-row-main">
+            <span class="proj-row-dot demo" aria-hidden="true"></span>
+            <div class="proj-row-info">
+              <div class="proj-row-title-line">
+                <span class="proj-row-title">Simulation PEA</span>
+                <span class="proj-badge demo">Interactif</span>
+              </div>
+              <span class="proj-row-desc">Dashboard interactif&nbsp;: 10 panneaux, rendements ajustables, matrice de sensibilité, stress tests, Livret A.</span>
+            </div>
+            <span class="proj-row-time">10 min</span>
+          </div>
+          <a href="simulation_pea.html?summary=1" class="proj-row-summary" aria-label="Résumé IA de la simulation PEA, 1 minute">Résumé IA · 1 min</a>
+          <a href="simulation_pea.html" class="proj-row-link" aria-label="Accéder à la simulation PEA">Accéder</a>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Bandeau Gouvernance IA -->
+    <aside class="proj-ia-banner" id="proj-ia" role="complementary" aria-label="Gouvernance IA">
+      <div class="proj-ia-info">
+        <span class="proj-ia-title">Gouvernance IA</span>
+        <span class="proj-ia-note">Découvrez mon approche de gouvernance IA&nbsp;: une charte fondatrice constituant un socle durable, complétée par des annexes évolutives permettant d'accompagner les transformations et les usages de l'IA au sein de l'entreprise.</span>
+      </div>
+      <div class="proj-ia-actions">
+        <a href="charte.html" class="proj-ia-link" target="_blank" rel="noopener" aria-label="Consulter la Charte IA, 7 minutes de lecture">
+          <span>Consulter la Charte IA</span>
+          <span class="proj-ia-time">7&nbsp;min</span>
+        </a>
+        <a href="annexes.html" class="proj-ia-link" target="_blank" rel="noopener" aria-label="Consulter les Annexes IA, 3 minutes de lecture">
+          <span>Consulter les Annexes IA</span>
+          <span class="proj-ia-time">3&nbsp;min</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Bandeau Récapitulatif (mise à disposition temporaire) -->
+    <aside class="proj-recap-banner" id="proj-recap" role="complementary" aria-label="Récapitulatif des projets">
+      <div class="proj-recap-info">
+        <span class="proj-recap-title">Récapitulatif des projets</span>
+        <span class="proj-recap-note">Mise à disposition temporaire d'une vue pour consultation rapide de l'ensemble des projets.</span>
+        <span class="proj-recap-time">Temps de lecture&nbsp;: 4&nbsp;min</span>
+      </div>
+      <a href="recapitulatif_projets.html" class="proj-recap-link" aria-label="Accéder au récapitulatif des projets">Ouvrir le récapitulatif</a>
+    </aside>
+
+    <!-- Bulle Guide IA -->
+    <div class="guide-bubble" id="guide-bubble" role="dialog" aria-live="polite">
+      <div class="guide-bubble-step" id="guide-step-label"></div>
+      <p class="guide-bubble-text" id="guide-text"></p>
+      <div class="guide-bubble-footer">
+        <div class="guide-bubble-dots">
+          <span class="guide-dot" id="gdot-0"></span>
+          <span class="guide-dot" id="gdot-1"></span>
+          <span class="guide-dot" id="gdot-2"></span>
+          <span class="guide-dot" id="gdot-3"></span>
+          <span class="guide-dot" id="gdot-4"></span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn-guide-close" id="btn-guide-close">Fermer</button>
+          <button class="btn-guide-next" id="btn-guide-next">Suivant &#8594;</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <span class="footer-name">Gabriel ROULON</span>
+        <span class="footer-sub">IA générative &amp; gouvernance</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="common.js" defer></script>
+  <script>
+    var GUIDE_STEPS = [
+      {
+        col: 'col-0',
+        label: '01 / 05 - Gouvernance & Agents IA',
+        text: "L'IA est au cœur de ma démarche. Ces projets traduisent ma conviction qu'une IA bien gouvernée et encadrée peut transformer durablement la façon de travailler."
+      },
+      {
+        col: 'col-1',
+        label: '02 / 05 - Système & Infrastructure',
+        text: "Ma formation initiale m'a donné le goût du système. Ces projets sont nés d'une envie simple : aider ceux qui ne sont pas à l'aise avec l'informatique à reprendre le contrôle, et transmettre ce savoir par la pratique."
+      },
+      {
+        col: 'col-2',
+        label: '03 / 05 - Finance & Investissement',
+        text: "La finance est une singularité dans mon parcours. Ces ressources sont nées d'une volonté de rendre accessibles des sujets comme le PEA à ceux qui n'auraient pas pris le temps de les explorer."
+      },
+      {
+        col: 'proj-ia',
+        label: '04 / 05 - Gouvernance IA',
+        text: "Le cadre dans lequel s'inscrivent ces projets : une charte signée qui pose les principes durables et des annexes vivantes qui suivent les usages et la réglementation."
+      },
+      {
+        col: 'proj-recap',
+        label: '05 / 05 - Récapitulatif des projets',
+        text: "Mise à disposition temporaire d'une vue récapitulative pour parcourir l'ensemble des travaux en un coup d'œil, hors et au-delà des projets listés ci-dessus."
+      }
+    ];
+
+    var INTRO_TEXT = "Les résumés IA disponibles permettent aux lecteurs pressés d'accéder directement à l'essentiel de chaque ressource.";
+
+    var guideStep    = -1;
+    var bubble       = document.getElementById('guide-bubble');
+    var btnGuide     = document.getElementById('btn-guide');
+    var btnNext      = document.getElementById('btn-guide-next');
+    var btnNextIntro  = document.getElementById('btn-guide-next-intro');
+    var btnClose      = document.getElementById('btn-guide-close');
+    var projCols      = document.getElementById('proj-cols');
+    var introWrapEl   = document.getElementById('proj-guidance-intro-wrap');
+    var introTextEl   = document.getElementById('proj-guidance-intro-text');
+
+    // Afficher le bloc guidance immédiatement
+    var guidanceEl = document.getElementById('proj-guidance');
+    if (guidanceEl) guidanceEl.classList.add('visible');
+
+    /* --- Effet machine à écrire pour l'intro --- */
+    var typeTimer = null;
+    function typeIntro(text, onDone) {
+      var i = 0;
+      function tick() {
+        if (i <= text.length) {
+          introTextEl.textContent = text.slice(0, i);
+          i++;
+          typeTimer = setTimeout(tick, 22);
+        } else {
+          typeTimer = null;
+          if (onDone) onDone();
+        }
+      }
+      tick();
+    }
+    function cancelType() {
+      if (typeTimer) { clearTimeout(typeTimer); typeTimer = null; }
+    }
+
+    /* --- Highlight des boutons Résumé IA --- */
+    function highlightSummaries(onDone) {
+      var summaries = document.querySelectorAll('.proj-row-summary');
+      summaries.forEach(function(el, i) {
+        setTimeout(function() {
+          el.classList.add('highlighted');
+          el.addEventListener('animationend', function() {
+            el.classList.remove('highlighted');
+          }, { once: true });
+        }, i * 130);
+      });
+      // durée totale : décalage du dernier + 3 cycles × 0.8s
+      setTimeout(onDone, (summaries.length - 1) * 130 + 2500);
+    }
+
+    /* --- Positionnement bulle → cible --- */
+    function positionBubble(colEl) {
+      var colRect  = colEl.getBoundingClientRect();
+      var mainEl   = document.getElementById('main-content');
+      var mainRect = mainEl.getBoundingClientRect();
+      var scrollY  = window.scrollY || window.pageYOffset;
+      bubble.style.width = '';
+      var bubbleW = 240, gap = 14;
+      var isFullWidth = colEl.id === 'proj-ia' || colEl.id === 'proj-recap';
+      var rightSpace = window.innerWidth - colRect.right;
+      var leftSpace  = colRect.left;
+      if (isFullWidth) {
+        var centerLeft = colRect.left - mainRect.left + (colRect.width / 2) - (bubbleW / 2);
+        var maxLeft = mainRect.width - bubbleW - 4;
+        if (centerLeft < 4) centerLeft = 4;
+        if (centerLeft > maxLeft) centerLeft = maxLeft;
+        bubble.style.left = centerLeft + 'px';
+
+        var bubbleH    = bubble.offsetHeight > 0 ? bubble.offsetHeight : 140;
+        var spaceBelow = window.innerHeight - colRect.bottom;
+        var spaceAbove = colRect.top;
+        var placeAbove = spaceBelow < bubbleH + gap && spaceAbove >= bubbleH + gap;
+
+        if (placeAbove) {
+          bubble.style.top = (colRect.top - mainRect.top + scrollY - bubbleH - gap) + 'px';
+          bubble.classList.remove('arrow-left', 'arrow-right', 'arrow-top');
+          bubble.classList.add('arrow-bottom');
+        } else {
+          bubble.style.top = (colRect.bottom - mainRect.top + scrollY + gap) + 'px';
+          bubble.classList.remove('arrow-left', 'arrow-right', 'arrow-bottom');
+          bubble.classList.add('arrow-top');
+        }
+      } else if (rightSpace >= bubbleW + gap) {
+        bubble.style.left = (colRect.left - mainRect.left + colRect.width + gap) + 'px';
+        bubble.style.top  = (colRect.top - mainRect.top + scrollY) + 'px';
+        bubble.classList.remove('arrow-right', 'arrow-top', 'arrow-bottom'); bubble.classList.add('arrow-left');
+      } else if (leftSpace >= bubbleW + gap) {
+        bubble.style.left = (colRect.left - mainRect.left - bubbleW - gap) + 'px';
+        bubble.style.top  = (colRect.top - mainRect.top + scrollY) + 'px';
+        bubble.classList.remove('arrow-left', 'arrow-top', 'arrow-bottom'); bubble.classList.add('arrow-right');
+      } else {
+        bubble.style.left = (colRect.left - mainRect.left) + 'px';
+        bubble.style.top  = (colRect.top - mainRect.top + scrollY) + 'px';
+        bubble.classList.remove('arrow-left', 'arrow-right', 'arrow-top', 'arrow-bottom');
+      }
+    }
+
+    /* --- Étape 0 : intro inline dans le bloc guidance --- */
+    function showIntroStep() {
+      document.querySelectorAll('.proj-col').forEach(function(c) { c.classList.remove('guide-focus'); });
+      bubble.classList.remove('visible', 'closing');
+      introTextEl.textContent = '';
+      btnNextIntro.style.display = 'none';
+      btnNextIntro.disabled = true;
+      introWrapEl.classList.add('visible');
+      typeIntro(INTRO_TEXT, function() {
+        btnNextIntro.style.display = 'inline-flex';
+        btnNextIntro.disabled = false;
+      });
+    }
+
+    /* --- Étapes 1-5 : colonnes + bandeau IA + bandeau récap --- */
+    var recapEl = document.getElementById('proj-recap');
+    var iaEl    = document.getElementById('proj-ia');
+    function showStep(step) {
+      var data  = GUIDE_STEPS[step - 1];
+      var colEl = document.getElementById(data.col);
+      document.querySelectorAll('.proj-col').forEach(function(c) { c.classList.remove('guide-focus'); });
+      if (recapEl) recapEl.classList.remove('guide-focus');
+      if (iaEl)    iaEl.classList.remove('guide-focus');
+      if (data.col === 'proj-recap' || data.col === 'proj-ia') {
+        projCols.classList.remove('guide-active');
+        colEl.classList.add('guide-focus');
+      } else {
+        projCols.classList.add('guide-active');
+        colEl.classList.add('guide-focus');
+      }
+      document.getElementById('guide-step-label').textContent = data.label;
+      document.getElementById('guide-text').textContent       = data.text;
+      for (var i = 0; i < GUIDE_STEPS.length; i++) {
+        var dot = document.getElementById('gdot-' + i);
+        if (dot) dot.classList.toggle('active', i === step - 1);
+      }
+      btnNext.innerHTML = step < GUIDE_STEPS.length ? 'Suivant &#8594;' : 'Terminer';
+      btnNext.disabled  = false;
+      positionBubble(colEl);
+      bubble.classList.remove('closing');
+      if (!bubble.classList.contains('visible')) {
+        bubble.classList.add('visible');
+      } else {
+        bubble.style.animation = 'none'; bubble.offsetHeight; bubble.style.animation = '';
+        bubble.classList.add('visible');
+      }
+    }
+
+    function startGuide() {
+      guideStep = 0;
+      btnGuide.classList.add('active');
+      btnGuide.setAttribute('aria-label', 'Fermer le guide IA');
+      showIntroStep();
+    }
+
+    function endGuide() {
+      cancelType();
+      introTextEl.textContent = '';
+      btnNextIntro.style.display = 'none';
+      introWrapEl.classList.remove('visible');
+      // Cacher la bulle flottante
+      if (bubble.classList.contains('visible')) {
+        bubble.classList.add('closing');
+        bubble.addEventListener('animationend', function handler() {
+          bubble.classList.remove('visible', 'closing');
+          bubble.removeEventListener('animationend', handler);
+        });
+      }
+      projCols.classList.remove('guide-active');
+      document.querySelectorAll('.proj-col').forEach(function(c) { c.classList.remove('guide-focus'); });
+      if (recapEl) recapEl.classList.remove('guide-focus');
+      if (iaEl)    iaEl.classList.remove('guide-focus');
+      btnGuide.classList.remove('active');
+      btnGuide.setAttribute('aria-label', 'Lancer le guide IA');
+      guideStep = -1;
+    }
+
+    btnGuide.addEventListener('click', function() {
+      if (guideStep === -1) startGuide(); else endGuide();
+    });
+
+    function launchFromIntro() {
+      cancelType();
+      btnNextIntro.disabled = true;
+      introWrapEl.classList.remove('visible');
+      highlightSummaries(function() {
+        guideStep = 1;
+        projCols.classList.add('guide-active');
+        showStep(guideStep);
+      });
+    }
+
+    btnNextIntro.addEventListener('click', launchFromIntro);
+
+    btnNext.addEventListener('click', function() {
+      if (guideStep === 0) {
+        launchFromIntro();
+      } else if (guideStep < GUIDE_STEPS.length) {
+        guideStep++;
+        showStep(guideStep);
+      } else {
+        endGuide();
+      }
+    });
+
+    btnClose.addEventListener('click', endGuide);
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && guideStep !== -1) endGuide();
+    });
+
+    window.addEventListener('resize', function() {
+      if (guideStep >= 1) positionBubble(document.getElementById(GUIDE_STEPS[guideStep - 1].col));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Récapitulatif des projets &middot; Gabriel Roulon</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #fff;
+      color: #222;
+    }
+    body {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    h1 {
+      font-size: 1.2rem;
+      margin: 0 0 0.25rem 0;
+      font-weight: 600;
+    }
+    .subtitle {
+      font-size: 0.75rem;
+      color: #888;
+      margin: 0 0 1.5rem 0;
+    }
+    h2 {
+      font-size: 1rem;
+      margin: 1.75rem 0 0.5rem 0;
+      font-weight: 600;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 0.25rem;
+    }
+    section.card {
+      border: 1px solid #ccc;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    p {
+      margin: 0 0 0.75rem 0;
+    }
+    .meta {
+      font-size: 0.8rem;
+      color: #555;
+    }
+    .note {
+      font-size: 0.78rem;
+      color: #888;
+      margin-top: 1rem;
+      border-top: 1px solid #eee;
+      padding-top: 0.75rem;
+    }
+    code {
+      background: #f4f4f4;
+      padding: 0.05rem 0.3rem;
+      border-radius: 2px;
+      font-size: 0.85em;
+    }
+
+    table.recap {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      table-layout: fixed;
+    }
+    table.recap td, table.recap th {
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+    table.recap tbody td {
+      vertical-align: middle;
+      text-align: center;
+      padding: 0.95rem 0.75rem;
+      border-bottom: 1px dashed #e5e5e5;
+      color: #333;
+      line-height: 1.5;
+    }
+    table.recap td.type-cell[rowspan="2"] {
+      border-bottom: 2px solid #1a1a1a;
+    }
+    table.recap tbody tr.type-row td {
+      background: #1a1a1a;
+      font-weight: 700;
+      color: #fff;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-top: 14px solid #fff;
+      border-bottom: none;
+      padding: 0.95rem 0.75rem;
+      text-align: center;
+    }
+    table.recap tbody tr.type-row:first-child td {
+      border-top: none;
+    }
+    table.recap tbody tr.column-header-row td {
+      font-weight: 600;
+      color: #1a1a1a;
+      font-size: 0.7rem;
+      background: #f5f5f5;
+      padding: 0.45rem 0.6rem;
+      border-bottom: 1px solid #d4d4d4;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      line-height: 1.3;
+    }
+    table.recap tbody tr:has(+ tr.type-row) td {
+      border-bottom: 2px solid #1a1a1a;
+    }
+    table.recap tbody tr:last-child td {
+      border-bottom: 2px solid #1a1a1a;
+    }
+    table.recap td.projet {
+      font-weight: 600;
+      color: #111;
+    }
+    .projet-name {
+      display: block;
+      margin-bottom: 0.55rem;
+    }
+    table.recap td.projet .recap-badge {
+      margin-bottom: 0;
+    }
+    table.recap td.statut {
+      font-size: 0.8rem;
+      color: #555;
+    }
+    table.recap td.techno {
+      font-size: 0.78rem;
+      color: #555;
+      line-height: 1.45;
+    }
+
+    /* Badges de statut, palette alignée sur mes_projets.html, adaptée fond clair */
+    .recap-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 0.18rem 0.5rem;
+      border-radius: 3px;
+      margin-bottom: 0.45rem;
+      white-space: nowrap;
+    }
+    .recap-badge.finalized   { color: #166534; background: #ecfdf5; border: 1px solid #86efac; }
+    .recap-badge.review      { color: #b45309; background: #fffbeb; border: 1px solid #fcd34d; }
+    .recap-badge.in-progress { color: #475569; background: #f1f5f9; border: 1px solid #cbd5e1; }
+    .recap-badge.coming      { color: #64748b; background: #f8fafc; border: 1px solid #e2e8f0; }
+    .recap-statut-text {
+      display: block;
+      font-size: 0.76rem;
+      color: #6b7280;
+      line-height: 1.5;
+    }
+
+    /* Légende des statuts */
+    .recap-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.1rem;
+      font-size: 0.75rem;
+      color: #555;
+      margin: 0.5rem 0 0.9rem;
+    }
+    .recap-legend-item { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .recap-legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .recap-legend-dot.finalized   { background: #22c55e; }
+    .recap-legend-dot.review      { background: #f59e0b; }
+    .recap-legend-dot.in-progress { background: #64748b; }
+    .recap-legend-dot.coming      { background: #cbd5e1; border: 1px solid #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <p style="margin:0 0 1rem 0;font-size:0.78rem;"><a href="mes_projets.html" style="color:#666;text-decoration:none;">&larr; Retour aux projets</a></p>
+
+    <h1>Récapitulatif des projets</h1>
+    <p class="subtitle">
+      Vue d'ensemble des travaux en cours et clôturés &middot; projets de développement, proofs of concept, études et chantiers d'entreprise &middot; classement par type d'intervention.
+    </p>
+
+    <section class="card">
+      <h2>Posture de travail</h2>
+      <p>
+        Je ne code pas à la main. Je pilote des agents IA pour produire du code, des
+        architectures et des documents, en cadrant les invariants, en auditant les
+        sorties et en validant chaque étape. Cette posture, que je revendique sous le
+        nom de <strong>nocode full IA</strong> ou <strong>vibe coding avancé</strong>,
+        repose sur une discipline de gouvernance&nbsp;: plans de travail écrits, visas
+        par étape, audits de conformité fichier par fichier, leçons retenues.
+      </p>
+      <p>
+        L'usage de l'IA n'est pas cantonné à un domaine. Le tableau ci-dessous démontre
+        sa transversalité&nbsp;: développement applicatif, proof of concept
+        neurosymbolique, étude financière documentée, conception de chartes de
+        gouvernance d'entreprise, infrastructure et virtualisation, supervision
+        multi-pôles, sécurité offensive et investigation. À chaque domaine, la même
+        méthode&nbsp;: cadrer, déléguer à l'IA, auditer, valider.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Tableau récapitulatif</h2>
+      <div class="recap-legend" aria-label="Légende des statuts">
+        <span class="recap-legend-item"><span class="recap-legend-dot finalized"></span>Finalisé</span>
+        <span class="recap-legend-item"><span class="recap-legend-dot review"></span>En revue</span>
+        <span class="recap-legend-item"><span class="recap-legend-dot in-progress"></span>En cours</span>
+        <span class="recap-legend-item"><span class="recap-legend-dot coming"></span>À venir, en pause ou valeur conservée</span>
+      </div>
+      <table class="recap">
+        <colgroup>
+          <col style="width: 17%">
+          <col style="width: 16%">
+          <col style="width: 30%">
+          <col style="width: 17%">
+          <col style="width: 20%">
+        </colgroup>
+        <tbody>
+
+          <tr class="type-row"><td colspan="5">Développement applicatif</td></tr>
+          <tr class="column-header-row">
+            <td>Projet</td>
+            <td>Type</td>
+            <td>Objectif</td>
+            <td>Statut</td>
+            <td>Technologies</td>
+          </tr>
+
+          <tr>
+            <td class="projet"><span class="projet-name">PROJET_FIVE_GAME</span><span class="recap-badge in-progress">En cours</span></td>
+            <td class="type-cell" rowspan="2">Développement applicatif</td>
+            <td>Terrain d'expérimentation architectural autour d'un moteur d'agent adaptatif immuable, décliné en six Options de complexité croissante (du prototype Streamlit à la cognition multi-LLM).</td>
+            <td class="statut"><span class="recap-statut-text">Options A et B livrées sur six, détour qualité en cours</span></td>
+            <td class="techno">Python, Streamlit, FastAPI, React 18, Vite, pytest, recharts, scripts Bash / CMD / PowerShell</td>
+          </tr>
+
+          <tr>
+            <td class="projet"><span class="projet-name">LLM-SANDBOX</span><span class="recap-badge in-progress">En cours</span></td>
+            <td>Environnement sandbox immuable pour l'usage contrôlé et auditable des LLM, sans exécution de code ni action système, structuré en cinq niveaux pédagogiques.</td>
+            <td class="statut"><span class="recap-statut-text">Cadrage et niveau 1 documentés</span></td>
+            <td class="techno">Python, multi-API LLM (Groq, OpenRouter, Gemini, Hugging Face), guardrails, audit log JSONL</td>
+          </tr>
+
+          <tr class="type-row"><td colspan="5">Proof of concept</td></tr>
+          <tr class="column-header-row">
+            <td>Projet</td>
+            <td>Type</td>
+            <td>Objectif</td>
+            <td>Statut</td>
+            <td>Technologies</td>
+          </tr>
+
+          <tr>
+            <td class="projet"><span class="projet-name">POC_Suite_Tools</span><span class="recap-badge in-progress">En cours</span></td>
+            <td class="type-cell">Proof of concept</td>
+            <td>Pipeline IDP neurosymbolique à consensus multi-LLM pour extraire des champs de contrats et de factures en local, avec garantie architecturale anti-hallucination.</td>
+            <td class="statut"><span class="recap-statut-text">STEP_2 certifié 922/922, STEP_3 en cours</span></td>
+            <td class="techno">Python, Ollama, trois LLM open weights (qwen2.5, llama3.2), FastAPI, Click, vérificateur symbolique maison</td>
+          </tr>
+
+          <tr class="type-row"><td colspan="5">Étude financière</td></tr>
+          <tr class="column-header-row">
+            <td>Projet</td>
+            <td>Type</td>
+            <td>Objectif</td>
+            <td>Statut</td>
+            <td>Technologies</td>
+          </tr>
+
+          <tr>
+            <td class="projet"><span class="projet-name">Études PEA</span><span class="recap-badge finalized">Finalisé</span></td>
+            <td class="type-cell">Étude financière</td>
+            <td>Étude de référence sur le PEA en 2026&nbsp;: cadre légal, sélection d'ETF éligibles, trois profils de portefeuille, simulations sur 5 / 10 / 15 ans, stress tests, dashboard interactif et document long de onze chapitres.</td>
+            <td class="statut"><span class="recap-statut-text">Mise à jour janvier 2026</span></td>
+            <td class="techno">HTML, CSS, JavaScript natif, capitalisation mensuelle inspirée des conventions AMF / MiFID II</td>
+          </tr>
+
+          <tr class="type-row"><td colspan="5">Gouvernance IA</td></tr>
+          <tr class="column-header-row">
+            <td>Projet</td>
+            <td>Type</td>
+            <td>Objectif</td>
+            <td>Statut</td>
+            <td>Technologies</td>
+          </tr>
+
+          <tr>
+            <td class="projet"><span class="projet-name">Charte_IA</span><span class="recap-badge review">En revue</span></td>
+            <td class="type-cell" rowspan="2">Gouvernance IA</td>
+            <td>Charte d'encadrement de l'IA opposable, structurée en socle signé de dix chapitres et annexes vivantes versionnées, pour une entreprise industrielle de 200 salariés.</td>
+            <td class="statut"><span class="recap-statut-text">Documents prêts pour le premier envoi aux relecteurs</span></td>
+            <td class="techno">Markdown, HTML, démarche par visa et plan de travail, sourcing juridique (textes officiels, jurisprudence, autorités de régulation)</td>
+          </tr>
+
+          <tr>
+            <td class="projet"><span class="projet-name">Init_Sequence</span><span class="recap-badge coming">Valeur historique</span></td>
+            <td>Suite de prompts structurée selon le modèle d'une machine à états finis pour reconstruire l'état d'un projet à chaque nouvelle session&nbsp;: Bootloader, SYSTEM, USER PROMPT et Module Cognitif.</td>
+            <td class="statut"><span class="recap-statut-text">Concept gelé après durcissement des LLM publics, conservé comme jalon méthodologique</span></td>
+            <td class="techno">Prompting structuré en machine à états finis, onze fichiers fondateurs, module cognitif inspiré de dix figures historiques</td>
+          </tr>
+
+          <tr class="type-row"><td colspan="5">Infrastructure et laboratoire</td></tr>
+          <tr class="column-header-row">
+            <td>Projet</td>
+            <td>Type</td>
+            <td>Objectif</td>
+            <td>Statut</td>
+            <td>Technologies</td>
+          </tr>
+
+          <tr>
+            <td class="projet"><span class="projet-name">Mon_Laboratoire</span><span class="recap-badge coming">En pause</span></td>
+            <td class="type-cell" rowspan="2">Infrastructure et laboratoire</td>
+            <td>Laboratoire pédagogique couvrant l'ensemble des grands domaines de l'informatique, avec création et sauvegarde automatique des machines virtuelles.</td>
+            <td class="statut"><span class="recap-statut-text">Travaux suspendus, reprise non planifiée</span></td>
+            <td class="techno">Hyper-V, Proxmox VE, pfSense, OPNsense, SQL Server, System Center, Microsoft AI, scripts PowerShell, Bash, Python</td>
+          </tr>
+
+          <tr>
+            <td class="projet"><span class="projet-name">Architecture_VPN</span><span class="recap-badge in-progress">En cours</span></td>
+            <td>Architecture VPN personnelle durcie, simulable sous Hyper-V puis transposable sous Proxmox avec matériel réseau réel, extensible aux nouveaux clients.</td>
+            <td class="statut"><span class="recap-statut-text">Conception documentée, plan d'adressage défini</span></td>
+            <td class="techno">Hyper-V, Proxmox VE, OpenVPN, Debian 12, GrapheneOS, plan Cisco VLAN, Tor, RustDesk</td>
+          </tr>
+
+          <tr class="type-row"><td colspan="5">Supervision et observabilité</td></tr>
+          <tr class="column-header-row">
+            <td>Projet</td>
+            <td>Type</td>
+            <td>Objectif</td>
+            <td>Statut</td>
+            <td>Technologies</td>
+          </tr>
+
+          <tr>
+            <td class="projet"><span class="projet-name">Mon_Dashboard</span><span class="recap-badge coming">En pause</span></td>
+            <td class="type-cell">Supervision et observabilité</td>
+            <td>Plateforme de supervision et de corrélation d'alertes multi-pôles intégrant Vault, le hub Bridgepoint et un menu CLI standardisé sur racine unifiée.</td>
+            <td class="statut"><span class="recap-statut-text">Révision de l'objectif initial (passage probable à de la collecte via API publiques au lieu d'agents IA branchés)</span></td>
+            <td class="techno">FastAPI, React, TypeScript, HashiCorp Vault, PowerShell 7, Pydantic, Wazuh, Bridgepoint</td>
+          </tr>
+
+          <tr class="type-row"><td colspan="5">Sécurité offensive et investigation</td></tr>
+          <tr class="column-header-row">
+            <td>Projet</td>
+            <td>Type</td>
+            <td>Objectif</td>
+            <td>Statut</td>
+            <td>Technologies</td>
+          </tr>
+
+          <tr>
+            <td class="projet"><span class="projet-name">OSINT</span><span class="recap-badge coming">À venir</span></td>
+            <td class="type-cell">Sécurité offensive et investigation</td>
+            <td>Laboratoire OSINT en sept VMs spécialisées, déployable en un week-end, avec Vault, monitoring Wazuh, cloisonnement VLAN strict et egress anonymisé.</td>
+            <td class="statut"><span class="recap-statut-text">Référentiel validé, Lot 1 Audit prêt à démarrer</span></td>
+            <td class="techno">Proxmox VE, pfSense, Debian, HashiCorp Vault, Wazuh, WireGuard, Unbound, LUKS, ZFS, PowerShell 7</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </section>
+
+    <p class="note">
+      Récapitulatif des projets &middot; Gabriel Roulon &middot; 2026
+    </p>
+
+  </div>
+</body>
+</html>

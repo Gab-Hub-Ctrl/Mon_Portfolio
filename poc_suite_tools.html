@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POC_Suite_Tools &middot; Présentation</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #fff;
+      color: #222;
+    }
+    body {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    h1 {
+      font-size: 1.2rem;
+      margin: 0 0 0.25rem 0;
+      font-weight: 600;
+    }
+    .subtitle {
+      font-size: 0.75rem;
+      color: #888;
+      margin: 0 0 1.5rem 0;
+    }
+    h2 {
+      font-size: 1rem;
+      margin: 1.75rem 0 0.5rem 0;
+      font-weight: 600;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 0.25rem;
+    }
+    section.card {
+      border: 1px solid #ccc;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    p {
+      margin: 0 0 0.75rem 0;
+    }
+    ul.plain {
+      list-style: none;
+      padding-left: 0;
+      margin: 0.5rem 0 0.75rem 0;
+    }
+    ul.plain li {
+      padding: 0.15rem 0;
+      color: #333;
+    }
+    ul.modes li::before {
+      content: "› ";
+      color: #888;
+    }
+    ul.options li {
+      padding: 0.4rem 0;
+      border-bottom: 1px dashed #e5e5e5;
+    }
+    ul.options li:last-child {
+      border-bottom: none;
+    }
+    ul.options strong {
+      font-weight: 600;
+      color: #111;
+    }
+    .meta {
+      font-size: 0.8rem;
+      color: #555;
+    }
+    .note {
+      font-size: 0.78rem;
+      color: #888;
+      margin-top: 1rem;
+      border-top: 1px solid #eee;
+      padding-top: 0.75rem;
+    }
+    code {
+      background: #f4f4f4;
+      padding: 0.05rem 0.3rem;
+      border-radius: 2px;
+      font-size: 0.85em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <p style="margin:0 0 1rem 0;font-size:0.78rem;"><a href="mes_projets.html" style="color:#666;text-decoration:none;">&larr; Retour aux projets</a></p>
+
+    <h1>POC_Suite_Tools</h1>
+    <p class="subtitle">
+      Noyau certifiable d'un pipeline IDP neurosymbolique à consensus multi-modèles &middot; analyse de contrats et de factures en local, sans GPU, sans cloud &middot; construit en nocode avancé.
+    </p>
+
+    <section class="card">
+      <h2>Position du projet</h2>
+      <p>
+        POC_Suite_Tools est le stade 1 d'une trajectoire en cinq stades formalisée
+        dans la note d'architecture <code>NOTE-ARCHI-004</code>. Ce stade vise
+        un noyau certifiable&nbsp;: deux types documentaires (contrats, factures),
+        un moteur neurosymbolique, et une méthode de travail capable d'absorber
+        les modules suivants.
+      </p>
+      <p>
+        L'objectif affiché est un taux d'erreur inférieur à 1&nbsp;% sur les
+        champs renseignés, borne haute Wilson sous 2&nbsp;% à 95&nbsp;%. Cible
+        posée pour révéler les limites réelles plutôt que pour être atteinte
+        à tout prix sur du matériel local.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Posture&nbsp;: nocode full IA, vibecoding avancé</h2>
+      <p>
+        Je ne code pas à la main. Je pilote des LLM pour construire un système
+        qui pilote lui-même des LLM. La discipline du projet repose sur ma capacité
+        à cadrer un agent de codage, à fixer des invariants qu'il ne peut pas
+        franchir, à auditer ce qu'il produit, à refuser ce qui ne tient pas.
+        Sans gouvernance, le nocode produit de la dette accélérée. Avec gouvernance,
+        c'est le métier que je viens consolider en formation.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Contrat de sortie et garantie neurosymbolique</h2>
+      <p>
+        Le pipeline ne produit que quatre statuts officiels&nbsp;:
+        <code>valide</code>, <code>valide_avec_flag</code>,
+        <code>revision_humaine</code>, <code>manquant</code>. Toute valeur
+        extraite doit être citée mot pour mot dans le texte source. Absente,
+        elle est marquée <code>null</code>, jamais devinée.
+      </p>
+      <p>
+        Le mot <em>neurosymbolique</em> dit ce que fait l'architecture&nbsp;:
+        la couche neurale (LLM) extrait, la couche symbolique (Python pur)
+        vérifie. La direction est unique, jamais l'inverse. C'est la règle R3,
+        invariante. La garantie n'est pas probabiliste, elle est architecturale&nbsp;:
+        passer demain à des modèles 70B améliorera l'extraction, pas la nature
+        de la garantie.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Le pipeline en six niveaux</h2>
+      <ul class="plain modes">
+        <li><strong>N0</strong> &middot; porte qualité (vides, illisibles, hors langue).</li>
+        <li><strong>N1</strong> &middot; extraction LLM, trois modèles consultés successivement (Ollama alloue 100&nbsp;% des ressources à chaque modèle), schéma JSON forcé, citation exacte par champ.</li>
+        <li><strong>N2</strong> &middot; consensus, majorité <code>N/2 + 1</code>, flag sinon.</li>
+        <li><strong>N3</strong> &middot; ancrage, citation retrouvable dans le source.</li>
+        <li><strong>N4</strong> &middot; règles métier en Python pur (HT + TVA = TTC, formats SIRET / IBAN / TVA).</li>
+        <li><strong>N5</strong> &middot; seuil de confiance, formule <code>N0*0,10 + N1*0,30 + N2*0,30 + N3*0,20 + N4*0,10</code>, routage final.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Trois modèles locaux, sans cloud</h2>
+      <p>
+        Trois modèles open weights exécutés via <code>Ollama</code> sur un poste
+        <code>i7-1165G7</code> sans GPU&nbsp;: <code>qwen2.5:7b-instruct-q4_K_M</code>
+        (principal), <code>qwen2.5:3b-instruct-q4_K_M</code> (secondaire, même
+        famille), <code>llama3.2:3b-instruct-q4_K_M</code> (tertiaire, famille
+        différente pour hétérogénéité du vote). Aucune donnée ne sort de la
+        machine. Les noms canoniques exacts sont gravés dans
+        <code>00_config/modeles_llm.yaml</code>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Architecture conçue pour brancher un agent L5</h2>
+      <p>
+        La spécification <code>SPEC-L5-001</code>, visée le 4&nbsp;juin&nbsp;2026,
+        fige l'interface d'accueil d'un agent LLM autonome&nbsp;: terrain de
+        lecture autorisé, zones inviolables (code N0 à N5, schémas, Vault),
+        scénario d'ajout sans toucher au code (deux fichiers YAML modifiés).
+        Le câblage effectif est planifié en STEP_5, conjointement au module
+        spécialisé factures.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Batterie de tests à trois étages</h2>
+      <p>
+        Trois séries documentées, résultats conservés en lecture seule&nbsp;:
+        <strong>A</strong> smoke tests (7/7 en clôture STEP_2),
+        <strong>B</strong> 21 documents réels,
+        <strong>C</strong> 29 documents simulés (cas dégradés volontaires&nbsp;:
+        OCR bruité, totaux faux, formats composites). B et C ont été déclinées
+        en itérations successives (B bis, ter, quater, quinquies, sexies&nbsp;;
+        C bis, ter, quad) avec audit visé G_R par correctif. Vérificateur de
+        conformité maison&nbsp;: <code>922/922</code> contrôles à la clôture
+        STEP_2.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Cinq stades de capacité, trajectoire connue</h2>
+      <ul class="plain modes">
+        <li><strong>Stade 1</strong> (STEP_2) &middot; Pipeline IDP neurosymbolique à consensus multi-modèles.</li>
+        <li><strong>Stade 2</strong> (STEPs 3 à 8) &middot; Agent IDP neurosymbolique (routing, modules spécialisés, certification 1&nbsp;%).</li>
+        <li><strong>Stade 3</strong> (+ POC&nbsp;5) &middot; Plateforme multi-sources, vue 360° par dossier.</li>
+        <li><strong>Stade 4</strong> (+ POC&nbsp;6 et 7) &middot; Plateforme d'entreprise, mémoire sémantique, audit transversal.</li>
+        <li><strong>Stade 5</strong> (+ POC&nbsp;8) &middot; Système à orchestration autonome, opération continue.</li>
+      </ul>
+      <p class="meta">
+        Les stades 3 à 5 dépassent le périmètre des 8 STEPs et exigent une
+        infrastructure distribuée. Ils sont hors périmètre tant que la couche
+        basse n'est pas certifiée.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Gouvernance par STEPs successifs</h2>
+      <ul class="plain modes">
+        <li><strong>STEP_1</strong> clôturé&nbsp;: décisions architecturales irréversibles (statuts, formule, seuils).</li>
+        <li><strong>STEP_2</strong> clôturé le 12&nbsp;juin&nbsp;2026&nbsp;: certification pipeline, 922/922, externalisation YAML.</li>
+        <li><strong>STEP_3</strong> en cours depuis le 12&nbsp;juin&nbsp;2026&nbsp;: qualité architecturale, arbitrages DA-01 / DA-02.</li>
+        <li><strong>STEP_4</strong>&nbsp;: module spécialisé contrats, 35 prompts d'extraction, d'analyse et de synthèse.</li>
+        <li><strong>STEP_5</strong>&nbsp;: module spécialisé factures et câblage des agents L5.</li>
+        <li><strong>STEP_6</strong>&nbsp;: orchestrateur interne (routage automatique, sessions).</li>
+        <li><strong>STEP_7</strong>&nbsp;: interfaces API FastAPI versionnée et CLI Click.</li>
+        <li><strong>STEP_8</strong>&nbsp;: certification finale 1&nbsp;% sur 100 documents annotés, borne Wilson sous 2&nbsp;% à 95&nbsp;%.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Principales difficultés rencontrées</h2>
+      <p>
+        <strong>La contrainte matérielle est structurante.</strong> Une série
+        de 21 documents réels dure environ quinze heures sur un poste sans GPU.
+        Chaque itération coûte cher&nbsp;: planifier au lieu d'essayer au hasard,
+        grouper les correctifs en versions, mesurer avant et après chaque changement.
+      </p>
+      <p>
+        <strong>La cible 1&nbsp;% est inatteignable sur les ressources locales.</strong>
+        STEP_2 a servi à cartographier ces limites plutôt qu'à les masquer.
+        Le progrès passera par des modules spécialisés par type de document,
+        pas par l'ajustement infini des paramètres LLM.
+      </p>
+      <p>
+        <strong>Encadrer un agent qui hallucine demande des invariants stricts.</strong>
+        En vibecoding, l'agent propose toujours quelque chose, même quand rien
+        ne tient. La gouvernance (visas, audits, leçons retenues, contrats
+        inviolables) sert à compenser cette caractéristique.
+      </p>
+    </section>
+
+    <p class="note">
+      Présentation du projet POC_Suite_Tools &middot; Gabriel Roulon &middot; 2026
+    </p>
+
+  </div>
+</body>
+</html>

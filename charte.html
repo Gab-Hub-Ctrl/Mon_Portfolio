@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charte IA · Socle signé</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #1a1a1a;
+      background: #f0f2f5;
+      padding: 2.5rem 2rem;
+    }
+
+    header {
+      max-width: 960px;
+      margin: 0 auto 1.8rem;
+      padding: 1.4rem 1.6rem 1.3rem;
+      background: #ffffff;
+      border-top: 4px solid #b91c1c;
+      border-radius: 0 0 5px 5px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+      text-align: center;
+    }
+
+    .doc-surtitre {
+      display: inline-block;
+      background: #1e7ec8;
+      color: #ffffff;
+      font-size: 0.68rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 3px;
+      margin-bottom: 0.75rem;
+    }
+
+    .doc-titre {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #0d5a94;
+      margin-bottom: 0.6rem;
+      line-height: 1.25;
+    }
+
+    .doc-sous-titre {
+      font-size: 0.88rem;
+      color: #555;
+      font-style: italic;
+      margin-top: 0.6rem;
+    }
+
+    .doc-sous-titre::before {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 1px;
+      background: #c0d8ee;
+      margin: 0 auto 0.5rem;
+    }
+
+    .intro-bandeau {
+      max-width: 960px;
+      margin: 0 auto 2rem;
+      background: #d0e8f8;
+      border-left: 4px solid #1e7ec8;
+      padding: 0.85rem 1.2rem;
+      font-size: 0.88rem;
+      color: #1a5a8a;
+      line-height: 1.55;
+    }
+
+    .intro-bandeau strong {
+      color: #0d5a94;
+    }
+
+    .grille {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .carte {
+      background: #ffffff;
+      border-left: 5px solid #b91c1c;
+      border-radius: 0 5px 5px 0;
+      padding: 1.2rem 1.4rem 1rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .carte-en-tete {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .num {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #f2c4c4;
+      line-height: 1;
+      min-width: 2.2rem;
+    }
+
+    .titre-chapitre {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1e7ec8;
+      line-height: 1.3;
+    }
+
+    .sections {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 auto;
+    }
+
+    .sections li {
+      font-size: 0.84rem;
+      color: #333;
+      padding: 0.18rem 0 0.18rem 1.1rem;
+      position: relative;
+      line-height: 1.45;
+    }
+
+    .sections li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: #3a9ad4;
+      font-weight: 700;
+    }
+
+    .phrase-cle {
+      font-size: 0.82rem;
+      color: #4a5a6a;
+      font-style: italic;
+      border-top: 1px solid #f2c4c4;
+      padding-top: 0.7rem;
+      margin-top: 0.9rem;
+      line-height: 1.5;
+    }
+
+    footer {
+      max-width: 960px;
+      margin: 2.2rem auto 0;
+      padding-top: 1rem;
+      border-top: 1px solid #c8d0da;
+      font-size: 0.78rem;
+      color: #888;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+
+    .footer-sig {
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .doc-nav-haut {
+      max-width: 960px;
+      margin: 0 auto 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      padding: 0 0.2rem;
+    }
+    .doc-retour {
+      color: #1e7ec8;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .doc-retour:hover { text-decoration: underline; }
+    .doc-temps {
+      color: #555;
+      font-style: italic;
+    }
+
+    @media print {
+      .doc-nav-haut { display: none; }
+      body {
+        background: #fff;
+        padding: 1.5cm 1.8cm;
+        font-size: 11px;
+      }
+      .intro-bandeau {
+        background: #f0f4f8;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .carte {
+        box-shadow: none;
+        border: 1px solid #c8d4e0;
+        border-left: 5px solid #b91c1c;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        break-inside: avoid;
+      }
+      .num {
+        color: #f2c4c4;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      footer {
+        font-size: 9px;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="doc-nav-haut">
+    <a class="doc-retour" href="mes_projets.html">← Retour aux projets</a>
+    <span class="doc-temps">Temps de lecture&nbsp;: 7&nbsp;min</span>
+  </div>
+
+  <header>
+    <div class="doc-surtitre">Maintenance &amp; Automatisme Industriel · 200 salariés</div>
+    <div class="doc-titre">Charte d'encadrement et d'usage de l'intelligence artificielle</div>
+    <div class="doc-sous-titre">Sommaire du socle signé · Aperçu structurel destiné aux relecteurs · État du droit&nbsp;: juin 2026</div>
+  </header>
+
+  <div class="intro-bandeau">
+    <strong>Le socle est fixe et signé.</strong> Il rassemble ce dont la substance ne bougera pas&nbsp;: les principes, les rôles de gouvernance, les droits des personnes, les mécanismes de sanction et de révision. Règle de conception&nbsp;: aucune date d'échéance, aucun nom d'outil dans le texte des chapitres. Ce qui évolue (registre des outils, cas d'usage, cadre réglementaire daté) vit dans les annexes vivantes, mises à jour sans re-signature.
+  </div>
+
+  <main class="grille">
+
+    <div class="carte">
+      <div class="carte-en-tete">
+        <span class="num">1</span>
+        <span class="titre-chapitre">Préambule</span>
+      </div>
+      <ul class="sections">
+        <li>Pourquoi cette charte&nbsp;: contexte industriel et enjeux</li>
+        <li>Champ d'application (salariés, intérimaires, prestataires, sous-traitants) et modalités d'opposabilité propres à chaque catégorie</li>
+        <li>Articulation avec les autres politiques (charte informatique, RGPD, cybersécurité et conformité NIS2, QHSE, règlement intérieur)</li>
+        <li>Comment lire ce document&nbsp;: socle et annexes vivantes</li>
+      </ul>
+      <div class="phrase-cle">Délimite le périmètre et les modalités d'opposabilité juridique pour chaque catégorie&nbsp;: règlement intérieur pour les salariés, clause contractuelle pour les prestataires et sous-traitants.</div>
+    </div>
+
+    <div class="carte">
+      <div class="carte-en-tete">
+        <span class="num">2</span>
+        <span class="titre-chapitre">Principes directeurs</span>
+      </div>
+      <ul class="sections">
+        <li>Primauté du contrôle humain&nbsp;: l'IA assiste, l'humain décide et reste responsable de la vérification et de la validation du résultat</li>
+        <li>Transparence&nbsp;: on dit quand l'IA a contribué à un livrable (obligation légale pour les agents conversationnels et les contenus générés, article 50 de l'AI Act)</li>
+        <li>Protection des données industrielles, clients et personnelles</li>
+        <li>Sûreté avant productivité&nbsp;: aucun gain d'efficacité ne justifie un risque machine ou humain</li>
+        <li>Équité et non-discrimination</li>
+      </ul>
+      <div class="phrase-cle">Chaque principe est adossé à un texte pérenne (AI Act, RGPD, Code du travail). La substance précède l'AI Act et lui survivra.</div>
+    </div>
+
+    <div class="carte">
+      <div class="carte-en-tete">
+        <span class="num">3</span>
+        <span class="titre-chapitre">Les règles d'or au quotidien</span>
+      </div>
+      <ul class="sections">
+        <li>Ce que je peux confier à une IA selon la nature des données (matrice en annexe B)</li>
+        <li>Ce que je vérifie toujours avant d'utiliser un résultat d'IA</li>
+        <li>Ce que je ne fais jamais&nbsp;: pratiques interdites par la loi (article 5 de l'AI Act, dont la reconnaissance des émotions au travail, la notation sociale et la manipulation) et interdits internes (données client dans un outil non validé, code automate de production, contournement des règles de sécurité, contenus trompeurs et deepfakes non signalés)&nbsp;; la liste opérationnelle à jour des interdits internes figure en annexe C</li>
+        <li>J'utilise uniquement les outils du registre&nbsp;; je propose les autres via la procédure de l'annexe D</li>
+        <li>Cas particulier des systèmes industriels critiques&nbsp;: automates, SCADA, sécurité machine</li>
+      </ul>
+      <div class="phrase-cle">Conçu pour être lisible par le salarié en quelques minutes. Les interdits légaux restent dans le socle&nbsp;; la liste opérationnelle des interdits internes vit en annexe C.</div>
+    </div>
+
+    <div class="carte">
+      <div class="carte-en-tete">
+        <span class="num">4</span>
+        <span class="titre-chapitre">Régime des usages</span>
+      </div>
+      <ul class="sections">
+        <li>Logique de classification&nbsp;: autorisé, encadré ou interdit, fondée sur le risque et non sur une liste figée</li>
+        <li>Usages encadrés nécessitant une validation préalable, notamment&nbsp;: données personnelles, RH et recrutement, relation client, systèmes industriels critiques, IA agentique et tout usage où l'IA agit sans validation humaine à chaque étape (familles alignées sur l'annexe III de l'AI Act)</li>
+        <li>Usages interdits par principe&nbsp;: renvoi aux interdits du chapitre 3 (3.3), sans création d'une seconde liste</li>
+        <li>Renvoi aux annexes A et C pour la liste opérationnelle à jour</li>
+      </ul>
+      <div class="phrase-cle">Même logique que l'AI Act&nbsp;: classification par familles de risque. Logique fixe dans le socle, listes évolutives en annexes.</div>
+    </div>
+
+    <div class="carte">
+      <div class="carte-en-tete">
+        <span class="num">5</span>
+        <span class="titre-chapitre">Propriété intellectuelle et confidentialité</span>
+      </div>
+      <ul class="sections">
+        <li>Statut des contenus et du code générés par IA</li>
+        <li>Données et programmes clients&nbsp;: NDA, clauses contractuelles, accord préalable</li>
+        <li>Secrets de fabrication et savoir-faire interne (protection au titre du secret des affaires)</li>
+        <li>Sort des données saisies dans les outils&nbsp;: aucune donnée de l'entreprise ou de ses clients ne peut servir à l'entraînement d'un modèle sans accord exprès&nbsp;; la conservation des saisies et des historiques fait partie des critères de validation des outils (annexes A et B)</li>
+      </ul>
+      <div class="phrase-cle">Premier risque juridique pour une entreprise de maintenance&nbsp;: placer un programme client dans un outil IA externe constitue probablement une violation de NDA et une perte du secret des affaires.</div>
+    </div>
+
+    <div class="carte">
+      <div class="carte-en-tete">
+        <span class="num">6</span>
+        <span class="titre-chapitre">Gouvernance</span>
+      </div>
+      <ul class="sections">
+        <li>Le Référent IA&nbsp;: pilote unique du dispositif. Tient le registre des outils, instruit les demandes, anime la veille, prépare les révisions. Un suppléant désigné (le responsable informatique) assure la continuité en cas d'absence ou de départ</li>
+        <li>Le comité de pilotage IA&nbsp;: Président, DG, DRH, responsable informatique, Référent IA. Réunion trimestrielle pour valider les évolutions des annexes et arbitrer les demandes sensibles</li>
+        <li>Les responsables de pôles&nbsp;: relais terrain. Remontée des besoins et des usages constatés, validation des cas d'usage propres à leur pôle</li>
+        <li>Conformité RGPD&nbsp;: responsabilité partagée entre le Référent IA et le responsable informatique&nbsp;; le DRH est associé à toute question touchant aux données des salariés</li>
+        <li>Le CSE&nbsp;: information-consultation sur le socle et sur tout dispositif touchant au contrôle de l'activité&nbsp;; information préalable avant la mise en service de tout système d'IA à haut risque concernant les salariés (article 26 de l'AI Act)&nbsp;; information sur les mises à jour courantes des annexes</li>
+      </ul>
+      <div class="phrase-cle">Composition calibrée sur 200 salariés. La suppléance du Référent IA évite que le dispositif entier repose sur une seule personne.</div>
+    </div>
+
+    <div class="carte">
+      <div class="carte-en-tete">
+        <span class="num">7</span>
+        <span class="titre-chapitre">Droits des personnes</span>
+      </div>
+      <ul class="sections">
+        <li>Information des salariés (y compris l'information individuelle préalable prévue à l'article L1222-4 du Code du travail) et des clients</li>
+        <li>Droits RGPD, droit à l'explication et contestation d'une décision assistée par IA</li>
+        <li>Garantie&nbsp;: aucune évaluation individuelle d'un salarié par IA sans cadre validé avec le CSE&nbsp;; aucun outil d'analyse du comportement ou du ressenti imposé aux salariés</li>
+      </ul>
+      <div class="phrase-cle">Les garanties sont inscrites dans le document signé, pas dans une annexe modifiable. Signal délibéré envoyé au CSE lors de la consultation.</div>
+    </div>
+
+    <div class="carte">
+      <div class="carte-en-tete">
+        <span class="num">8</span>
+        <span class="titre-chapitre">Formation et maîtrise de l'IA</span>
+      </div>
+      <ul class="sections">
+        <li>Obligation de maîtrise de l'IA (article 4 de l'AI Act, applicable depuis février 2025)&nbsp;: toute personne utilisant un outil d'IA reçoit une formation adaptée à son poste et au niveau de risque de ses usages</li>
+        <li>Responsabilités&nbsp;: le Référent IA définit le plan de formation, les responsables de pôles identifient les besoins, le DRH l'intègre au plan de développement des compétences</li>
+        <li>Traçabilité&nbsp;: un registre de suivi des formations est tenu à jour (preuve de conformité)</li>
+        <li>Le contenu des parcours et les supports figurent en annexe G</li>
+      </ul>
+      <div class="phrase-cle">Obligation légale déjà en vigueur depuis le 2 février 2025. Le registre de suivi (8.3) constitue la preuve de conformité en cas de contrôle.</div>
+    </div>
+
+    <div class="carte">
+      <div class="carte-en-tete">
+        <span class="num">9</span>
+        <span class="titre-chapitre">Signalement, contrôle et sanctions</span>
+      </div>
+      <ul class="sections">
+        <li>Signaler un incident ou un doute, sans crainte de sanction pour le signalant de bonne foi</li>
+        <li>Articulation avec les obligations légales de notification&nbsp;: violation de données personnelles (72 heures, CNIL), incidents graves au sens de l'AI Act et, si l'entreprise entre dans son champ d'application, exigences de notification cyber issues de NIS2&nbsp;; délais et canaux détaillés en annexe D</li>
+        <li>Audits et contrôles internes&nbsp;; tout dispositif de contrôle de l'usage des outils d'IA par les salariés est lui-même soumis à l'information-consultation préalable du CSE</li>
+        <li>Échelle des sanctions en cas de manquement délibéré</li>
+      </ul>
+      <div class="phrase-cle">Trois régimes de notification articulés. Le dispositif d'audit lui-même passe par le CSE avant sa mise en place (cohérence interne du chapitre).</div>
+    </div>
+
+    <div class="carte">
+      <div class="carte-en-tete">
+        <span class="num">10</span>
+        <span class="titre-chapitre">Vie de la charte</span>
+      </div>
+      <ul class="sections">
+        <li>Veille réglementaire et technologique&nbsp;: portée par le Référent IA, restituée au comité de pilotage</li>
+        <li>Rythme de révision&nbsp;: annexes revues chaque trimestre, socle revu chaque année ou sur événement déclencheur (nouvelle réglementation, évolution du calendrier d'application d'un texte, incident significatif, nouvelle famille d'outils)&nbsp;; toute révision du socle suit le circuit complet d'adoption (avis du CSE, mise à jour de l'annexe au règlement intérieur)</li>
+        <li>Règle de répartition CSE&nbsp;: une mise à jour d'annexe qui se borne à appliquer les principes du socle donne lieu à une information du CSE&nbsp;; toute évolution introduisant un nouveau dispositif de contrôle de l'activité des salariés déclenche une consultation</li>
+        <li>Canal de remontée des besoins terrain vers le comité de pilotage</li>
+        <li>Entrée en vigueur, signature, historique des versions</li>
+      </ul>
+      <div class="phrase-cle">Moteur du caractère vivant de la charte. Une charte figée devient fausse, donc inapplicable. L'accord Omnibus de mai 2026 en est la démonstration directe.</div>
+    </div>
+
+  </main>
+
+  <footer>
+    <span>Aperçu structurel · Charte IA · Juin 2026 · <strong class="footer-sig">Gabriel ROULON</strong></span>
+    <span>Les justifications complètes et les 40 sources figurent dans le document de production.</span>
+  </footer>
+
+</body>
+</html>

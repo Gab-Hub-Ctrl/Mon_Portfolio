@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adaptive Agent Playground · Présentation</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #fff;
+      color: #222;
+    }
+    body {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    h1 {
+      font-size: 1.2rem;
+      margin: 0 0 0.25rem 0;
+      font-weight: 600;
+    }
+    .subtitle {
+      font-size: 0.75rem;
+      color: #888;
+      margin: 0 0 1.5rem 0;
+    }
+    h2 {
+      font-size: 1rem;
+      margin: 1.75rem 0 0.5rem 0;
+      font-weight: 600;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 0.25rem;
+    }
+    section.card {
+      border: 1px solid #ccc;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    p {
+      margin: 0 0 0.75rem 0;
+    }
+    ul.plain {
+      list-style: none;
+      padding-left: 0;
+      margin: 0.5rem 0 0.75rem 0;
+    }
+    ul.plain li {
+      padding: 0.15rem 0;
+      color: #333;
+    }
+    ul.modes li::before {
+      content: "› ";
+      color: #888;
+    }
+    ul.options li {
+      padding: 0.4rem 0;
+      border-bottom: 1px dashed #e5e5e5;
+    }
+    ul.options li:last-child {
+      border-bottom: none;
+    }
+    ul.options strong {
+      font-weight: 600;
+      color: #111;
+    }
+    .meta {
+      font-size: 0.8rem;
+      color: #555;
+    }
+    .note {
+      font-size: 0.78rem;
+      color: #888;
+      margin-top: 1rem;
+      border-top: 1px solid #eee;
+      padding-top: 0.75rem;
+    }
+    code {
+      background: #f4f4f4;
+      padding: 0.05rem 0.3rem;
+      border-radius: 2px;
+      font-size: 0.85em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <p style="margin:0 0 1rem 0;font-size:0.78rem;"><a href="mes_projets.html" style="color:#666;text-decoration:none;">&larr; Retour aux projets</a></p>
+
+    <h1>Adaptive Agent Playground</h1>
+    <p class="subtitle">
+      Terrain d'expérimentation architectural autour d'un mécanisme adaptatif minimal &middot; six niveaux d'architecture autour d'un noyau immuable, cinq scénarios métier &middot; construit en nocode full IA, vibecoding avancé.
+    </p>
+
+    <section class="card">
+      <h2>De quoi il s'agit vraiment</h2>
+      <p>
+        Le moteur, baptisé <code>AdaptiveAgent</code>, est un mécanisme
+        adaptatif minimal : une politique de décision, une table de scores,
+        une règle de mise à jour. Pas de réseau de neurones, pas
+        d'apprentissage profond.
+      </p>
+      <p>
+        Le vrai sujet est ailleurs. Je construis une progression
+        d'architectures logicielles en six niveaux autour d'un noyau stable,
+        pour démontrer la maîtrise des patterns d'un projet IA en production :
+        séparation backend et frontend, plugins, collaboration locale,
+        distribution réseau, et, en Option F, intégration multi-LLM réelle
+        avec AutoML.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Posture&nbsp;: nocode full IA, vibecoding avancé</h2>
+      <p>
+        Je n'écris pas le code à la main. Python, JavaScript, Shell, PowerShell&nbsp;:
+        tout est produit par IA sous ma direction. Mon rôle est celui d'un chef
+        de projet technique. Je cadre, je découpe, je relis, j'audite, je valide.
+        L'adjectif avancé est revendiqué&nbsp;: ce n'est pas une succession de
+        prompts opportunistes, c'est un processus industriel.
+      </p>
+      <ul class="plain modes">
+        <li>Chaque chantier s'ouvre par un PDT écrit, qui sert de spécification.</li>
+        <li>Chaque fichier porte un en-tête normalisé (auteur, version, dépendances).</li>
+        <li>Chaque décision d'architecture est actée dans un <code>CLAUDE.md</code> de référence.</li>
+        <li>Chaque livraison passe par un audit d'architecture et une suite de tests.</li>
+      </ul>
+      <p>
+        Sans cette gouvernance, le nocode produit de la dette accélérée. Avec
+        elle, c'est exactement la posture d'un Chef de projet IA&nbsp;: orchestrer
+        des outils d'IA pour produire un livrable industriel, sans perdre la
+        main sur la qualité.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Les six niveaux d'architecture</h2>
+      <p>
+        Chaque option ajoute un pattern technique précis, et reste autonome,
+        clonable et exécutable indépendamment. Le moteur, lui, ne change jamais.
+      </p>
+      <ul class="plain options">
+        <li>
+          <strong>Option A &middot; v0.1.0</strong> &nbsp; Prototype mono-poste, Python + Streamlit.
+          <br /><span class="meta">Livrable gelé le 2 juin 2026. 35 fichiers Python, 71 tests.</span>
+        </li>
+        <li>
+          <strong>Option B &middot; v0.2.0</strong> &nbsp; Séparation backend et frontend, FastAPI + React + Streamlit, trois processus orchestrés.
+          <br /><span class="meta">Développement principal clôturé le 6 juin 2026, détour qualité en cours sur les scripts d'installation. 107 fichiers attendus, 62 tests.</span>
+        </li>
+        <li>
+          <strong>Option C &middot; v0.3.0</strong> &nbsp; Système de plugins et runtime extensible (Streamlit + PyYAML). <span class="meta">Spécifications rédigées, démarrage prévu après clôture du détour Option B.</span>
+        </li>
+        <li>
+          <strong>Option D &middot; v0.4.0</strong> &nbsp; Collaboration locale via flux d'événements partagés. <span class="meta">Spécifications rédigées, non démarrée.</span>
+        </li>
+        <li>
+          <strong>Option E &middot; v0.5.0</strong> &nbsp; Distribution réseau, WebSockets, cluster local. <span class="meta">Spécifications rédigées, non démarrée.</span>
+        </li>
+        <li>
+          <strong>Option F &middot; v0.6.0</strong> &nbsp; Cognition augmentée et AutoML, orchestration multi-LLM réelle (Groq, OpenAI, Google, Hugging Face). <span class="meta">Cahier des charges rédigé, non démarrée. C'est seulement à ce niveau que de vrais LLM entreront dans la boucle.</span>
+        </li>
+      </ul>
+      <p>
+        À ce jour, deux options sur six sont livrées. Les quatre suivantes
+        existent à l'état de spécifications. Tout le travail amont consiste à
+        préparer une infrastructure capable d'accueillir les vrais LLM en
+        Option F, sans réécriture.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Cinq scénarios métier, stack technique</h2>
+      <p>
+        Cinq cas d'usage AI-flavored sont embarqués : Style Battle, Threat
+        Threshold, Obstacle Flow, Model Picker, Strategy Switch. Les scores
+        sont bruités et soumis à une dérive de contexte, pour simuler la
+        variabilité d'un LLM à température supérieure à zéro.
+      </p>
+      <p>
+        Côté Python : <code>FastAPI</code>, <code>Streamlit</code>,
+        <code>pytest</code>, <code>NumPy</code>, <code>portalocker</code>,
+        <code>honcho</code>. Côté frontend : <code>React 18</code> avec
+        <code>Vite</code>, <code>recharts</code>, <code>PropTypes</code>.
+        Côté outillage : trois formats de scripts d'installation et de
+        lancement (Bash, CMD, PowerShell) pour une portabilité Linux, macOS
+        et Windows.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Principales difficultés rencontrées</h2>
+      <p>
+        <strong>Maintenir la qualité quand on délègue l'écriture à l'IA.</strong>
+        L'IA va vite, parfois trop vite. Sans cadre strict, elle introduit des
+        incohérences, des doublons, des fichiers hors structure. La discipline
+        vient du chef de projet, pas de l'outil.
+      </p>
+      <p>
+        <strong>Détecter les raccourcis et les hallucinations.</strong>
+        Une fonction qui semble correcte peut référencer un module fantôme ou
+        une signature inventée. Chaque livraison passe par un audit de
+        conformité fichier par fichier.
+      </p>
+      <p>
+        <strong>L'orchestration de trois processus simultanés en Option B.</strong>
+        <code>honcho</code> est incompatible avec Python 3.12 sur Windows.
+        Décision actée : un remplaçant maison, <code>start_services.py</code>,
+        en <code>threading</code> + <code>subprocess</code>, déployé
+        uniquement sur Windows.
+      </p>
+      <p>
+        <strong>La portabilité multi-OS.</strong> Caractères BOM, encodages,
+        séquences ANSI, fins de ligne CRLF/LF : chaque détail compte pour
+        qu'une même Option tourne sous Linux, macOS et Windows sans
+        intervention.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>État au 13 juin 2026</h2>
+      <p>
+        Option A figée le 2 juin 2026, treize plans de travail clôturés.
+        Option B en finalisation depuis le 6 juin, un détour qualité est en
+        cours sur les scripts d'installation pour guider l'utilisateur en
+        l'absence de Python sur son poste. Option C en attente, démarrage
+        prévu dès clôture du détour. Options D, E, F : spécifiées, non
+        démarrées.
+      </p>
+    </section>
+
+    <p class="note">
+      Présentation du projet Adaptive Agent Playground &middot; Gabriel Roulon &middot; 2026
+    </p>
+
+  </div>
+</body>
+</html>

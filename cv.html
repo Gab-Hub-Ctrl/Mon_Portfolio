@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CV — Gabriel ROULON</title>
+  <meta name="description" content="Curriculum Vitae de Gabriel ROULON. TSSR ENI, POC_Suite_Tools, gouvernance IA.">
+  <meta name="author" content="Gabriel ROULON">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="stylesheet" href="common.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Gabriel ROULON",
+    "jobTitle": "Spécialiste IA générative et gouvernance",
+    "email": "gabriel.roulon@gmail.com",
+    "telephone": "+33638226821",
+    "address": { "@type": "PostalAddress", "addressLocality": "Clermont-Ferrand" },
+    "inLanguage": "fr-FR",
+    "dateModified": "2026-03-11"
+  }
+  </script>
+  <style>
+    :root {
+      --bg:             #0f172a;
+      --bg-secondary:   #1e293b;
+      --bg-card:        #263347;
+      --border:         #334155;
+      --text:           #f1f5f9;
+      --text-secondary: #94a3b8;
+      --blue:           #38bdf8;
+      --blue-dim:       rgba(56, 189, 248, 0.08);
+    }
+    header { background: rgba(15, 23, 42, 0.97); }
+
+    /* === VIEWER DOCUMENT === */
+    main {
+      padding-top: var(--header-h);
+      max-width: none;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--bg-secondary);
+      box-sizing: border-box;
+      padding-bottom: 40px;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .header-left .breadcrumb { padding: 0; margin: 0; border-bottom: none; font-size: 0.78em; }
+
+    /* === PAGE A4 === */
+    .cv-wrapper {
+      display: flex;
+      flex-direction: column;
+      width: 794px;
+      height: 1123px;
+      flex-shrink: 0;
+      background: var(--bg);
+      box-shadow: 0 4px 32px rgba(0,0,0,0.5), 0 0 0 1px var(--border);
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    /* === BANDEAU NOM / TITRE === */
+    .cv-banner {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 22px 10px;
+      background: var(--bg-secondary);
+      border-bottom: 2px solid var(--blue);
+      flex-shrink: 0;
+    }
+
+    /* === CORPS PRINCIPAL === */
+    .cv-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* === LIGNE INTRO (Contact | Accroche) === */
+    .cv-intro-row {
+      display: flex;
+      flex-shrink: 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cv-intro-col-left {
+      width: 220px;
+      min-width: 200px;
+      flex-shrink: 0;
+      background: var(--bg-secondary);
+      border-right: 2px solid var(--blue);
+      padding: 10px 13px 10px;
+    }
+    .cv-intro-col-right {
+      flex: 1;
+      padding: 10px 20px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* === LIGNE CONTENU (Compétences | Expériences+Formation) === */
+    .cv-content-row {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* === COLONNE GAUCHE (Compétences) === */
+    .cv-left {
+      width: 220px;
+      min-width: 200px;
+      background: var(--bg-secondary);
+      border-right: 2px solid var(--blue);
+      overflow: hidden;
+      padding: 10px 13px 10px;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Supprime le margin-bottom de section pour aligner le bas de cv-left avec cv-right */
+    .cv-left .cv-section { margin-bottom: 0; }
+    .cv-left > .cv-contact-section {
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    /* === COLONNE DROITE (Expériences + Formation + Bas) === */
+    .cv-right {
+      flex: 1;
+      overflow: hidden;
+      padding: 10px 20px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0;
+    }
+
+    /* === NOM ET TITRE === */
+    .cv-name {
+      font-size: 1.78em;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      line-height: 1.1;
+      margin: 0;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .cv-job-title {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      margin: 0;
+    }
+    .cv-job-title span {
+      font-size: 0.84em;
+      font-weight: 600;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      line-height: 1.35;
+      text-align: right;
+    }
+
+    /* === SECTIONS === */
+    .cv-section { margin-bottom: 18px; }
+    .cv-section-title {
+      font-size: 0.70em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--blue);
+      margin: 0 0 6px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* === CONTACT === */
+    .cv-contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .cv-contact-list li { font-size: 0.78em; color: var(--text-secondary); line-height: 1.5; }
+    .cv-contact-list a { color: var(--blue); text-decoration: none; }
+    .cv-contact-list a:hover { text-decoration: underline; }
+
+    /* === COMPÉTENCES === */
+    .cv-skills-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .cv-skill-groups {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* === CONTACT : taille augmentée === */
+    .cv-contact-section .cv-section-title { font-size: 0.78em; }
+    .cv-contact-section .cv-contact-list li { font-size: 0.86em; }
+    .cv-contact-micro-title {
+      font-size: 0.65em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+      color: var(--text-secondary);
+      margin: 8px 0 5px;
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* === GROUPES COMPÉTENCES === */
+    .cv-skill-group { }
+    .cv-skill-group-title {
+      font-size: 0.75em;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 3px;
+    }
+    .cv-skill-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cv-skill-list li {
+      font-size: 0.75em;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      padding-left: 10px;
+      position: relative;
+    }
+    .cv-skill-list li::before {
+      content: '';
+      position: absolute;
+      left: 1px;
+      top: 0.55em;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--text-secondary);
+      opacity: 0.45;
+    }
+
+    /* === QUALITÉS === */
+    .cv-section-qual { text-align: center; }
+    .cv-qual-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3px 18px;
+    }
+    .cv-qual-list li { font-size: 0.76em; color: var(--text-secondary); line-height: 1.5; }
+    .cv-qual-list li strong { color: var(--text); font-weight: 600; }
+
+    /* === TEXTE SIMPLE === */
+    .cv-simple { font-size: 0.76em; color: var(--text-secondary); line-height: 1.55; margin: 0; }
+
+
+    /* === ESPACEMENT UNIFORME SECTIONS COLONNE DROITE === */
+    .cv-right > .cv-section { margin-bottom: 0; }
+    .cv-right > .cv-accroche { margin-bottom: 0; flex-shrink: 0; }
+
+    /* === ACCROCHE === */
+    .cv-accroche {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--blue);
+      border-radius: 4px;
+      padding: 14px 18px;
+    }
+    .cv-accroche p {
+      font-size: 0.80em;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin: 0;
+      text-align: justify;
+    }
+    .cv-accroche p strong { color: var(--text); }
+
+    /* === EXPÉRIENCES === */
+    .cv-exp-item { margin-bottom: 11px; }
+    .cv-exp-item:last-child { margin-bottom: 0; }
+    .cv-exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .cv-exp-title {
+      font-size: 0.80em;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .cv-exp-date {
+      font-size: 0.72em;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cv-exp-sub {
+      font-size: 0.72em;
+      color: var(--text-secondary);
+      font-style: italic;
+      margin: 2px 0 3px;
+    }
+    .cv-exp-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 4px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .cv-exp-bullets li {
+      font-size: 0.76em;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      padding-left: 12px;
+      position: relative;
+    }
+    .cv-exp-bullets li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+    .cv-exp-minor {
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .cv-exp-minor .cv-exp-title {
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-size: 0.76em;
+    }
+    .cv-hr { border: none; border-top: 1px solid var(--border); margin: 9px 0 12px; }
+    .cv-exp-date-futur { opacity: 0.55; font-style: italic; }
+    .cv-sub-title {
+      font-size: 0.65em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+      color: var(--text-secondary);
+      margin: 8px 0 5px;
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+    }
+    .cv-sub-title:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+    .cv-section-title + .cv-sub-title { border-top: none; padding-top: 0; margin-top: 0; }
+
+    /* === FORMATION === */
+    .cv-form-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .cv-form-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .cv-form-name {
+      font-size: 0.80em;
+      color: var(--text);
+      font-weight: 500;
+      line-height: 1.35;
+      flex: 1;
+    }
+    .cv-form-date {
+      font-size: 0.72em;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    /* === PRINT === */
+    @media print {
+      @page { size: A4; margin: 0; }
+
+      /* Masquer tout ce qui n'est pas le CV */
+      header, footer, .btn-chatbot-fab, #chatbot-panel, #nav-panel,
+      .skip-link { display: none !important; }
+
+      /* Force la conservation des couleurs d'arrière-plan */
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body { background: white; }
+
+      main {
+        padding: 0 !important;
+        background: white;
+        display: block;
+        min-height: unset;
+      }
+
+      /* Cadre A4 exact — overflow hidden pour ne pas déborder sur une 2e page */
+      .cv-wrapper {
+        width: 210mm;
+        height: 297mm;
+        box-shadow: none;
+        margin: 0;
+        overflow: hidden;
+        background: white;
+      }
+
+      /* Réduction des espacements pour tenir dans 297mm */
+      .cv-banner { padding: 6px 22px !important; }
+      .cv-left   { padding: 6px 13px !important; }
+      .cv-right  { padding: 6px 20px !important; }
+      .cv-left > .cv-contact-section { margin-bottom: 6px !important; padding-bottom: 6px !important; }
+      .cv-accroche { padding: 8px 14px !important; }
+      .cv-contact-list { gap: 4px !important; }
+      .cv-skill-list   { gap: 2px !important; }
+      .cv-skill-groups { justify-content: flex-start !important; gap: 7px !important; }
+      .cv-right        { justify-content: flex-start !important; gap: 11px !important; }
+      .cv-exp-item     { margin-bottom: 6px !important; }
+      .cv-exp-bullets  { gap: 2px !important; margin-top: 2px !important; }
+      .cv-form-list    { gap: 5px !important; }
+      .cv-section-qual { margin-top: 0 !important; }
+      .cv-bottom-row   { gap: 12px !important; }
+
+      /* Bandeau haut : dark conservé, texte blanc */
+      .cv-banner { background: #1e293b !important; border-bottom: 2px solid #38bdf8 !important; }
+      .cv-name { color: #f1f5f9 !important; }
+      .cv-job-title span { color: #7dd3fc !important; }
+
+      /* Colonne gauche : fond gris très clair */
+      .cv-left { background: #f1f5f9 !important; border-right: 2px solid #0ea5e9 !important; overflow: hidden; }
+      .cv-contact-list li, .cv-contact-list a { color: #334155 !important; }
+      .cv-contact-micro-title { color: #64748b !important; border-top-color: #cbd5e1 !important; }
+      .cv-skill-group-title { color: #0f172a !important; }
+      .cv-skill-list li { color: #475569 !important; }
+      .cv-skill-list li::before { background: #64748b !important; opacity: 1 !important; }
+
+      /* Corps + colonne droite : fond blanc */
+      .cv-body { overflow: hidden; background: white; }
+      .cv-right { overflow: hidden; background: white; }
+
+      /* Titres de section */
+      .cv-section-title { color: #0369a1 !important; border-bottom-color: #94a3b8 !important; }
+      .cv-sub-title { color: #64748b !important; border-top-color: #cbd5e1 !important; }
+      .cv-hr { border-top-color: #e2e8f0 !important; }
+
+      /* Accroche */
+      .cv-accroche { background: #f0f9ff !important; border-left-color: #0ea5e9 !important; border-color: #bae6fd !important; }
+      .cv-accroche p { color: #0f172a !important; }
+      .cv-accroche p strong { color: #0f172a !important; }
+
+      /* Expériences */
+      .cv-exp-title { color: #0f172a !important; }
+      .cv-exp-date { color: #64748b !important; }
+      .cv-exp-sub { color: #475569 !important; }
+      .cv-exp-bullets li { color: #475569 !important; }
+      .cv-exp-bullets li::before { background: #0369a1 !important; }
+      .cv-exp-minor .cv-exp-title { color: #64748b !important; font-weight: 400 !important; }
+
+      /* Formation */
+      .cv-form-name { color: #0f172a !important; }
+      .cv-form-date { color: #64748b !important; }
+
+      /* Qualités et bas */
+      .cv-qual-list li { color: #334155 !important; }
+      .cv-qual-list li strong { color: #0f172a !important; }
+      .cv-simple { color: #475569 !important; }
+    }
+
+    /* === RANGÉE BASSE DROITE (Centres d'intérêt + Certifications) === */
+    .cv-bottom-row {
+      display: flex;
+      gap: 24px;
+    }
+    .cv-bottom-row .cv-section { margin-bottom: 0; }
+    .cv-bottom-interests { flex: 1; text-align: center; display: flex; flex-direction: column; justify-content: space-between; }
+    .cv-bottom-certif    { flex: 0 0 150px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; }
+
+    /* === CHATBOT FOOTER === */
+    .chatbot-footer {
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      background: var(--bg-card);
+    }
+    .chatbot-footer-label {
+      font-size: 0.72em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .chatbot-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chatbot-footer-links a {
+      font-size: 0.82em;
+      color: var(--blue);
+      text-decoration: none;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 10px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .chatbot-footer-links a:hover {
+      background: var(--bg-card);
+      border-color: var(--blue);
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 860px) {
+      main { justify-content: flex-start; overflow-x: auto; }
+      .cv-wrapper { margin: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <div id="chatbot-panel" class="chatbot-panel" role="complementary" aria-label="Résumé IA de la page">
+    <div class="chatbot-head">
+      <div class="chatbot-title-group">
+        <span class="chatbot-title">Résumé IA</span>
+        <span class="chatbot-dot" aria-hidden="true"></span>
+      </div>
+      <button class="chatbot-close-btn" aria-label="Fermer">&times;</button>
+    </div>
+    <div class="chatbot-body">
+      <div class="chatbot-think" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="chatbot-msg" aria-live="polite" aria-label="Résumé de la page"></div>
+      <div class="chatbot-status" aria-live="polite"></div>
+    </div>
+    <div class="chatbot-footer">
+      <div class="chatbot-footer-label">Autres ressources du portfolio</div>
+      <div class="chatbot-footer-links">
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <header role="banner">
+    <div class="header-left">
+      <nav class="breadcrumb" id="site-breadcrumb" data-page="cv" aria-label="Fil d'Ariane">
+        <a href="index.html">Présentation</a>
+        <span class="breadcrumb-sep" aria-hidden="true">&#8250;</span>
+        <a href="vue_rh.html">Présentation rapide</a>
+        <span class="breadcrumb-sep" aria-hidden="true">&#8250;</span>
+        <span class="breadcrumb-current" aria-current="page">Curriculum Vitae</span>
+      </nav>
+    </div>
+    <div class="header-center">Curriculum Vitae</div>
+    <div class="header-right"></div>
+  </header>
+
+  <main id="main-content" role="main">
+
+    <div class="cv-wrapper">
+
+      <!-- ===== BANDEAU NOM / TITRE ===== -->
+      <div class="cv-banner">
+        <h1 class="cv-name">Gabriel ROULON</h1>
+        <div class="cv-job-title">
+          <span>IA générative &amp; gouvernance</span>
+          <span>Reconversion IT &nbsp;·&nbsp; 2026</span>
+        </div>
+      </div>
+
+      <!-- ===== CORPS PRINCIPAL ===== -->
+      <div class="cv-body">
+
+        <!-- === LIGNE CONTENU : Contact+Compétences | Accroche+Expériences+Formation === -->
+        <div class="cv-content-row">
+
+          <!-- COLONNE GAUCHE : Contact + Compétences -->
+          <aside class="cv-left" aria-label="Compétences">
+            <section class="cv-section cv-contact-section" aria-label="Contact">
+              <h2 class="cv-section-title">Contact</h2>
+              <ul class="cv-contact-list">
+                <li><a href="tel:+33638226821">06 38 22 68 21</a></li>
+                <li><a href="mailto:gabriel.roulon@gmail.com">gabriel.roulon@gmail.com</a></li>
+              </ul>
+              <p class="cv-contact-micro-title">Profil</p>
+              <ul class="cv-contact-list">
+                <li>Mon GitHub : <a href="https://github.com/Gab-Hub-Ctrl" target="_blank" rel="noopener">ici</a></li>
+                <li>FR · Anglais intermédiaire</li>
+                <li>Véhiculé · Mobilité nationale</li>
+              </ul>
+            </section>
+            <section class="cv-section cv-skills-section" aria-label="Compétences">
+              <h2 class="cv-section-title">Compétences</h2>
+              <div class="cv-skill-groups">
+
+                <div class="cv-skill-group">
+                  <p class="cv-skill-group-title">Intelligence Artificielle</p>
+                  <ul class="cv-skill-list">
+                    <li>Gouvernance IA par prompting structuré en machine à états finis</li>
+                    <li>Orchestration multi-agents IA (gouvernance et supervision)</li>
+                    <li>Prompt engineering, LLMs et IA générative</li>
+                    <li>Charte IA, socle durable de gouvernance des outils IA</li>
+                  </ul>
+                </div>
+
+                <div class="cv-skill-group">
+                  <p class="cv-skill-group-title">Organisation &amp; méthodes</p>
+                  <ul class="cv-skill-list">
+                    <li>Planification et suivi de projet</li>
+                    <li>Optimisation des ressources</li>
+                    <li>Architecture modulaire et documentation</li>
+                  </ul>
+                </div>
+
+                <div class="cv-skill-group">
+                  <p class="cv-skill-group-title">Veille technologique &amp; analyse</p>
+                  <ul class="cv-skill-list">
+                    <li>Veille IA, cybersécurité et systèmes</li>
+                    <li>Suivi réglementaire IA (AI Act, RGPD, gouvernance)</li>
+                  </ul>
+                </div>
+
+                <div class="cv-skill-group">
+                  <p class="cv-skill-group-title">Développement web &amp; scripting</p>
+                  <ul class="cv-skill-list">
+                    <li>Vibecoding avancé</li>
+                    <li>Python, FastAPI (notions - backend)</li>
+                    <li>TypeScript, React (notions - frontend)</li>
+                    <li>PowerShell (scripts portables)</li>
+                    <li>HashiCorp Vault (gestion des secrets)</li>
+                  </ul>
+                </div>
+
+                <div class="cv-skill-group">
+                  <p class="cv-skill-group-title">Systèmes &amp; Réseaux</p>
+                  <ul class="cv-skill-list">
+                    <li>Windows 10/11 Pro, Windows Server, AD</li>
+                    <li>Linux (notions), GLPI</li>
+                    <li>DHCP, DNS, VLANs</li>
+                    <li>Hyper-V, VMware, Proxmox, segmentation réseau</li>
+                  </ul>
+                </div>
+
+
+              </div>
+            </section>
+          </aside>
+
+          <!-- COLONNE DROITE : Accroche + Expériences + Formation + Bas -->
+          <div class="cv-right" aria-label="Expériences et formation">
+
+            <div class="cv-accroche" role="note">
+              <p>Profil en reconversion IT avec une pratique intensive de l'IA générative sur projets complexes. Posture orientée <strong>référent IA, pilotage de projet et gouvernance des outils IA</strong>. Projets phares&nbsp;: POC_Suite_Tools et IT Dashboard.</p>
+            </div>
+
+            <!-- EXPÉRIENCES -->
+            <section class="cv-section" aria-label="Expériences professionnelles">
+              <h2 class="cv-section-title">Expériences</h2>
+
+              <p class="cv-sub-title">Projets personnels <span style="text-transform:none;letter-spacing:0;font-weight:400">(<a href="mes_projets.html" target="_blank" rel="noopener">cliquez ici pour les consulter</a>)</span></p>
+
+              <div class="cv-exp-item">
+                <div class="cv-exp-header">
+                  <span class="cv-exp-title">POC_Suite_Tools - Réalisation personnelle (en cours)</span>
+                  <span class="cv-exp-date">2025 - 2026</span>
+                </div>
+                <p class="cv-exp-sub">Pipeline d'extraction documentaire neurosymbolique · Consensus multi-modèles · Vibecoding avancé</p>
+                <ul class="cv-exp-bullets">
+                  <li>Extraction de contrats et factures par consensus de 3 LLM locaux (Ollama), vérification symbolique en Python, exécution sans GPU ni cloud</li>
+                </ul>
+              </div>
+
+              <div class="cv-exp-item">
+                <div class="cv-exp-header">
+                  <span class="cv-exp-title">IT Dashboard - Réalisation personnelle (en cours)</span>
+                  <span class="cv-exp-date">2025 - 2026</span>
+                </div>
+                <p class="cv-exp-sub">Tableau de bord IT multi-pôles · Pipeline ETL · Gouvernance IA via Init_Sequence · 31 standards</p>
+              </div>
+
+              <div class="cv-exp-item">
+                <div class="cv-exp-header">
+                  <span class="cv-exp-title">Adaptive Agent Playground - Réalisation personnelle (en cours)</span>
+                  <span class="cv-exp-date">2025 - 2026</span>
+                </div>
+                <p class="cv-exp-sub">Orchestration multi-agents IA · 6 niveaux d'architecture · 5 scénarios métier · Posture nocode</p>
+              </div>
+
+              <p class="cv-sub-title">Stages</p>
+
+              <div class="cv-exp-item">
+                <div class="cv-exp-header">
+                  <span class="cv-exp-title">Stage de fin de formation TSSR - Entreprise Secom</span>
+                  <span class="cv-exp-date cv-exp-date-futur">Juin - août 2026 (prévu)</span>
+                </div>
+                <p class="cv-exp-sub">Support utilisateurs, gestion de parc informatique, assistance technique</p>
+              </div>
+
+              <div class="cv-exp-item">
+                <div class="cv-exp-header">
+                  <span class="cv-exp-title">Stage de fin de formation TAI - Entreprise Secom</span>
+                  <span class="cv-exp-date">Juil. - sept. 2025</span>
+                </div>
+                <p class="cv-exp-sub">Helpdesk niv. 1 et 2 : résolution d'incidents, déploiement et gestion de parc</p>
+              </div>
+
+              <p class="cv-sub-title">Alternances et expériences</p>
+
+              <div class="cv-exp-item">
+                <div class="cv-exp-header">
+                  <span class="cv-exp-title">Électricien apprenti - SEGMA (PME)</span>
+                  <span class="cv-exp-date">2021 - 2023</span>
+                </div>
+                <p class="cv-exp-sub">Installation et maintenance d'équipements électriques industriels</p>
+              </div>
+
+              <div class="cv-exp-item">
+                <div class="cv-exp-header">
+                  <span class="cv-exp-title">Technicien maintenance industrielle - FPT POWERTRAIN</span>
+                  <span class="cv-exp-date">2019 - 2020</span>
+                </div>
+                <p class="cv-exp-sub">Maintenance préventive et curative sur ligne de production automobile</p>
+              </div>
+
+              <div class="cv-exp-minor">
+                <span class="cv-exp-title">Expériences courtes (CDD) : Agent commercial ACE · Employé polyvalent Leclerc (2019-2020)</span>
+              </div>
+            </section>
+
+            <!-- FORMATION -->
+            <section class="cv-section" aria-label="Formation">
+              <h2 class="cv-section-title">Formation</h2>
+              <div class="cv-form-list">
+                <p class="cv-sub-title">Réorientation IT</p>
+                <div class="cv-form-item">
+                  <span class="cv-form-name">TSSR - ENI</span>
+                  <span class="cv-form-date">2026 (en cours)</span>
+                </div>
+                <div class="cv-form-item">
+                  <span class="cv-form-name">TAI - Human Booster</span>
+                  <span class="cv-form-date">2024 - 2025</span>
+                </div>
+                <div class="cv-form-item">
+                  <span class="cv-form-name">Réorientation IT - Piscine école 42, prospection terrain métier</span>
+                  <span class="cv-form-date">2023 - 2024</span>
+                </div>
+                <p class="cv-sub-title">Formation initiale</p>
+                <div class="cv-form-item">
+                  <span class="cv-form-name">Bac Pro MELEC (alternance)</span>
+                  <span class="cv-form-date">2021 - 2023</span>
+                </div>
+                <div class="cv-form-item">
+                  <span class="cv-form-name">BTS MS Production (alternance)</span>
+                  <span class="cv-form-date">2019 - 2020</span>
+                </div>
+                <div class="cv-form-item">
+                  <span class="cv-form-name">DUT GEA - IUT Saint-Étienne</span>
+                  <span class="cv-form-date">2018 - 2019</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- QUALITÉS (ligne pleine largeur) -->
+            <section class="cv-section cv-section-qual" aria-label="Qualités personnelles">
+              <h2 class="cv-section-title">Qualités</h2>
+              <ul class="cv-qual-list">
+                <li>Esprit d'analyse et sens critique</li>
+                <li>Autonomie et apprentissage autodirigé</li>
+                <li>Rigueur dans le pilotage</li>
+                <li>Fiabilité et persévérance</li>
+              </ul>
+            </section>
+
+            <!-- RANGÉE BASSE : Centres d'intérêt + Certifications -->
+            <div class="cv-bottom-row">
+              <section class="cv-section cv-bottom-interests" aria-label="Centres d'intérêt">
+                <h2 class="cv-section-title">Centres d'intérêt</h2>
+                <p class="cv-simple">Musculation · Rugby · Volleyball · Mécanique<br>Moto · Randonnée · Nouvelles technologies</p>
+              </section>
+
+              <section class="cv-section cv-bottom-certif" aria-label="Certifications">
+                <h2 class="cv-section-title">Certifications</h2>
+                <p class="cv-simple">SecNum Académie, MOOC ANSSI (Cybersécurité)</p>
+              </section>
+            </div>
+
+          </div><!-- /cv-right -->
+
+        </div><!-- /cv-content-row -->
+
+      </div><!-- /cv-body -->
+    </div><!-- /cv-wrapper -->
+
+</main>
+
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <span class="footer-name">Gabriel ROULON</span>
+        <span class="footer-sub">IA générative &amp; gouvernance</span>
+      </div>
+      <nav class="footer-nav" aria-label="Ressources du portfolio">
+        <a href="cv.html">CV</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="footer-col footer-col-right">
+        <a href="mailto:gabriel.roulon@gmail.com" class="footer-contact-link">gabriel.roulon@gmail.com</a>
+        <a href="tel:+33638226821" class="footer-contact-link">06 38 22 68 21</a>
+      </div>
+    </div>
+  </footer>
+  <script src="common.js" defer></script>
+  <button class="btn-chatbot-fab"
+          data-summary="CV Gabriel ROULON, reconversion IT, formation TSSR à l'ENI depuis janvier 2026.&#10;Orientation IA générative et gouvernance.&#10;&#10;POC_Suite_Tools, projet phare&#160;: pipeline d'extraction documentaire neurosymbolique (contrats, factures) à consensus de 3 LLM locaux (Ollama), exécution sans GPU ni cloud, posture vibecoding avancé.&#10;IT Dashboard&#160;: tableau de bord IT multi-pôles, pipeline ETL, gouvernance IA via Init_Sequence (7 états, 2 502 lignes de prompts fondateurs), 31 standards.&#10;Adaptive Agent Playground&#160;: orchestration multi-agents IA, 6 niveaux d'architecture, 5 scénarios métier, posture nocode.&#10;Charte IA&#160;: socle durable de gouvernance des outils IA en entreprise.&#10;&#10;Compétences clés&#160;: gouvernance IA, orchestration multi-agents, prompt engineering, suivi réglementaire IA (AI Act).&#10;Dev no code&#160;: Python/FastAPI, TypeScript/React, PowerShell, HashiCorp Vault.&#10;&#10;Parcours&#160;: DUT GEA, BTS MS, Bac Pro MELEC, TAI, TSSR. Reconversion IT complète depuis 2023."
+          aria-label="Résumé IA de la page" title="Résumé&#160;IA">Résumé&#160;IA</button>
+</body>
+</html>

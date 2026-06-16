@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charte IA · Annexes vivantes</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #1a1a1a;
+      background: #f0f2f5;
+      padding: 2.5rem 2rem;
+    }
+
+    header {
+      max-width: 960px;
+      margin: 0 auto 1.8rem;
+      padding: 1.4rem 1.6rem 1.3rem;
+      background: #ffffff;
+      border-top: 4px solid #b91c1c;
+      border-radius: 0 0 5px 5px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+      text-align: center;
+    }
+
+    .doc-surtitre {
+      display: inline-block;
+      background: #1e7ec8;
+      color: #ffffff;
+      font-size: 0.68rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 3px;
+      margin-bottom: 0.75rem;
+    }
+
+    .doc-titre {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #0d5a94;
+      margin-bottom: 0.6rem;
+      line-height: 1.25;
+    }
+
+    .doc-sous-titre {
+      font-size: 0.88rem;
+      color: #555;
+      font-style: italic;
+      margin-top: 0.6rem;
+    }
+
+    .doc-sous-titre::before {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 1px;
+      background: #c0d8ee;
+      margin: 0 auto 0.5rem;
+    }
+
+    .intro-bandeau {
+      max-width: 960px;
+      margin: 0 auto 2rem;
+      background: #d0e8f8;
+      border-left: 4px solid #1e7ec8;
+      padding: 0.85rem 1.2rem;
+      font-size: 0.88rem;
+      color: #1a5a8a;
+      line-height: 1.55;
+    }
+
+    .intro-bandeau strong {
+      color: #0d5a94;
+    }
+
+    .grille {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .carte {
+      background: #ffffff;
+      border-left: 5px solid #b91c1c;
+      border-radius: 0 5px 5px 0;
+      padding: 1.2rem 1.4rem 1rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .carte-pleine {
+      grid-column: 1 / -1;
+    }
+
+    .carte-en-tete {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .lettre {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 3rem;
+      height: 3rem;
+      background: #b91c1c;
+      color: #ffffff;
+      font-size: 1.5rem;
+      font-weight: 700;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .carte-titres {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .label-annexe {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #1e7ec8;
+      font-weight: 700;
+    }
+
+    .titre-annexe {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0d5a94;
+      line-height: 1.3;
+    }
+
+    .contenu-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #1e7ec8;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .sections {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 auto;
+    }
+
+    .sections li {
+      font-size: 0.84rem;
+      color: #333;
+      padding: 0.18rem 0 0.18rem 1.1rem;
+      position: relative;
+      line-height: 1.45;
+    }
+
+    .sections li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: #3a9ad4;
+      font-weight: 700;
+    }
+
+    .vivante {
+      font-size: 0.82rem;
+      color: #4a5a6a;
+      font-style: italic;
+      border-top: 1px solid #f2c4c4;
+      padding-top: 0.7rem;
+      margin-top: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .vivante strong {
+      font-style: normal;
+      color: #b91c1c;
+      font-weight: 600;
+    }
+
+    .sections-double {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 1.5rem;
+    }
+
+    .sections-double li {
+      font-size: 0.84rem;
+      color: #333;
+      padding: 0.18rem 0 0.18rem 1.1rem;
+      position: relative;
+      line-height: 1.45;
+    }
+
+    .sections-double li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: #3a9ad4;
+      font-weight: 700;
+    }
+
+    footer {
+      max-width: 960px;
+      margin: 2.2rem auto 0;
+      padding-top: 1rem;
+      border-top: 1px solid #c8d0da;
+      font-size: 0.78rem;
+      color: #888;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+
+    .footer-sig {
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .doc-nav-haut {
+      max-width: 960px;
+      margin: 0 auto 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      padding: 0 0.2rem;
+    }
+    .doc-retour {
+      color: #1e7ec8;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .doc-retour:hover { text-decoration: underline; }
+    .doc-temps {
+      color: #555;
+      font-style: italic;
+    }
+
+    @media print {
+      .doc-nav-haut { display: none; }
+      body {
+        background: #fff;
+        padding: 1.5cm 1.8cm;
+        font-size: 11px;
+      }
+      .intro-bandeau {
+        background: #f0f4f8;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .carte {
+        box-shadow: none;
+        border: 1px solid #c8d4e0;
+        border-left: 5px solid #b91c1c;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        break-inside: avoid;
+      }
+      .lettre {
+        background: #b91c1c;
+        color: #ffffff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      footer {
+        font-size: 9px;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="doc-nav-haut">
+    <a class="doc-retour" href="mes_projets.html">← Retour aux projets</a>
+    <span class="doc-temps">Temps de lecture&nbsp;: 3&nbsp;min</span>
+  </div>
+
+  <header>
+    <div class="doc-surtitre">Maintenance &amp; Automatisme Industriel · 200 salariés</div>
+    <div class="doc-titre">Charte d'encadrement et d'usage de l'intelligence artificielle</div>
+    <div class="doc-sous-titre">Sommaire des annexes vivantes · Aperçu structurel destiné aux relecteurs · État du droit&nbsp;: juin 2026</div>
+  </header>
+
+  <div class="intro-bandeau">
+    <strong>Les annexes sont vivantes, versionnées et datées.</strong> Elles sont mises à jour par le comité de pilotage IA sans re-signature du socle. Chaque annexe contient des éléments à durée de vie courte dont l'intégration au socle imposerait une re-signature à chaque changement. Ce qui est dans les annexes évolue&nbsp;; ce qui est dans le socle reste signé.
+  </div>
+
+  <main class="grille">
+
+    <div class="carte">
+      <div class="carte-en-tete">
+        <span class="lettre">A</span>
+        <div class="carte-titres">
+          <span class="label-annexe">Annexe A</span>
+          <span class="titre-annexe">Registre des outils IA</span>
+        </div>
+      </div>
+      <div class="contenu-label">Contenu</div>
+      <ul class="sections">
+        <li>Outils autorisés, en évaluation, refusés, avec date et motif de la décision</li>
+        <li>Critères d'entrée au registre&nbsp;: garanties de sous-traitance (article 28 du RGPD)</li>
+        <li>Localisation de l'hébergement et encadrement des transferts hors UE</li>
+        <li>Engagement contractuel de non-utilisation des données pour l'entraînement des modèles</li>
+        <li>Durée de conservation des saisies et des historiques</li>
+      </ul>
+      <div class="vivante"><strong>Vivante car&nbsp;:</strong> le registre des outils change au rythme du marché.</div>
+    </div>
+
+    <div class="carte">
+      <div class="carte-en-tete">
+        <span class="lettre">B</span>
+        <div class="carte-titres">
+          <span class="label-annexe">Annexe B</span>
+          <span class="titre-annexe">Matrice données et outils</span>
+        </div>
+      </div>
+      <div class="contenu-label">Contenu</div>
+      <ul class="sections">
+        <li>Quelle catégorie de donnée peut aller dans quel type d'outil</li>
+        <li>Données industrielles</li>
+        <li>Données clients</li>
+        <li>Données internes</li>
+        <li>Données personnelles</li>
+        <li>Données sensibles</li>
+      </ul>
+      <div class="vivante"><strong>Vivante car&nbsp;:</strong> la matrice dépend des offres cloud et on-premise du moment.</div>
+    </div>
+
+    <div class="carte">
+      <div class="carte-en-tete">
+        <span class="lettre">C</span>
+        <div class="carte-titres">
+          <span class="label-annexe">Annexe C</span>
+          <span class="titre-annexe">Cas d'usage par métier</span>
+        </div>
+      </div>
+      <div class="contenu-label">Contenu</div>
+      <ul class="sections">
+        <li>Fiches pratiques&nbsp;: maintenance, bureau d'études, QHSE, RH, administratif</li>
+        <li>Exemples concrets de bons usages</li>
+        <li>Exemples concrets de mauvais usages</li>
+        <li>Liste opérationnelle des usages interdits</li>
+      </ul>
+      <div class="vivante"><strong>Vivante car&nbsp;:</strong> les cas d'usage suivent les métiers et les nouvelles familles d'IA.</div>
+    </div>
+
+    <div class="carte">
+      <div class="carte-en-tete">
+        <span class="lettre">D</span>
+        <div class="carte-titres">
+          <span class="label-annexe">Annexe D</span>
+          <span class="titre-annexe">Procédures</span>
+        </div>
+      </div>
+      <div class="contenu-label">Contenu</div>
+      <ul class="sections">
+        <li>Proposer un nouvel outil</li>
+        <li>Signaler un incident (délais et canaux de notification légale inclus)</li>
+        <li>Demander la validation d'un usage encadré</li>
+        <li>Mener une analyse d'impact (AIPD)</li>
+      </ul>
+      <div class="vivante"><strong>Vivante car&nbsp;:</strong> les procédures s'amélioreront avec la pratique.</div>
+    </div>
+
+    <div class="carte">
+      <div class="carte-en-tete">
+        <span class="lettre">E</span>
+        <div class="carte-titres">
+          <span class="label-annexe">Annexe E</span>
+          <span class="titre-annexe">Cadre réglementaire</span>
+        </div>
+      </div>
+      <div class="contenu-label">Contenu</div>
+      <ul class="sections">
+        <li>État à date du RGPD</li>
+        <li>AI Act&nbsp;: calendrier d'application, y compris les reports décidés au niveau européen</li>
+        <li>Directive NIS2 et loi de transposition française</li>
+        <li>Recommandations CNIL et référentiels ANSSI</li>
+        <li>Calendrier des échéances</li>
+      </ul>
+      <div class="vivante"><strong>Vivante car&nbsp;:</strong> le cadre réglementaire daté est par définition périssable, comme le report Omnibus vient de le prouver.</div>
+    </div>
+
+    <div class="carte">
+      <div class="carte-en-tete">
+        <span class="lettre">F</span>
+        <div class="carte-titres">
+          <span class="label-annexe">Annexe F</span>
+          <span class="titre-annexe">Glossaire</span>
+        </div>
+      </div>
+      <div class="contenu-label">Contenu</div>
+      <ul class="sections">
+        <li>IA générative</li>
+        <li>IA agentique</li>
+        <li>Hallucination</li>
+        <li>Système à haut risque</li>
+      </ul>
+      <div class="vivante"><strong>Vivante car&nbsp;:</strong> le vocabulaire de l'IA se renouvelle en permanence.</div>
+    </div>
+
+    <div class="carte carte-pleine">
+      <div class="carte-en-tete">
+        <span class="lettre">G</span>
+        <div class="carte-titres">
+          <span class="label-annexe">Annexe G</span>
+          <span class="titre-annexe">Plan de formation</span>
+        </div>
+      </div>
+      <div class="contenu-label">Contenu</div>
+      <ul class="sections-double">
+        <li>Parcours utilisateur occasionnel</li>
+        <li>Parcours utilisateur métier</li>
+        <li>Parcours intégrateur ou développeur</li>
+        <li>Parcours encadrement et direction</li>
+        <li>Supports</li>
+        <li>Registre de suivi</li>
+      </ul>
+      <div class="vivante"><strong>Vivante car&nbsp;:</strong> les parcours de formation suivent les outils déployés.</div>
+    </div>
+
+  </main>
+
+  <footer>
+    <span>Aperçu structurel · Charte IA · Juin 2026 · <strong class="footer-sig">Gabriel ROULON</strong></span>
+    <span>Les justifications complètes et les 40 sources figurent dans le document de production.</span>
+  </footer>
+
+</body>
+</html>
